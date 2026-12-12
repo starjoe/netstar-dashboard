@@ -32,6 +32,8 @@ notices. Provide corresponding source with binary downloads under AGPLv3 §6,
 and prominently offer all remote users free access to the source of the
 running modified version under §13. Include the scripts used to build it.
 
+2026-12-12 · Reorganized the deployment and licensing guides. Stable releases now include the exact source, build record, notices, image archives and SHA-256 checksums.
+
 ## 中文说明
 
 NetStar 由 starjoe 基于 NetBird Dashboard 独立维护。2026 年 12 月 12 日的修改涉及
@@ -44,3 +46,4 @@ NetStar 由 starjoe 基于 NetBird Dashboard 独立维护。2026 年 12 月 12 �
 或在分发旧构建前确认额外授权。后端 WireGuard Go 实现的 MIT 许可单独适用。
 分发时保留版权、许可、免责声明和修改日期，随二进制提供对应源码与构建脚本，
 并向所有远程用户显著提供当前修改版的免费源码入口。
+2026 年 12 月 12 日更新部署与许可文档，正式发行版增加对应源码、构建记录、修改声明、镜像和校验文件。

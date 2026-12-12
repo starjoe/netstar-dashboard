@@ -117,6 +117,7 @@ jobs:
     if: needs.report.outputs.merged_sha != ''
     uses: ./.github/workflows/selfhost-build.yml
     permissions:
-      contents: read
+      actions: read
+      contents: write
     with:
       revision: ${{ needs.report.outputs.merged_sha }}
