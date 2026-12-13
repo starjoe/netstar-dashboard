@@ -16,6 +16,7 @@ import { useLocale } from "@/i18n/locale";
 import { User } from "@/interfaces/User";
 import PageContainer from "@/layouts/PageContainer";
 import { IdentityProviderCard } from "@/modules/integrations/idp-sync/IdentityProviderCard";
+import { LocalPasswordReset } from "@/modules/users/LocalPasswordReset";
 import UsersTabs from "@/modules/users/UsersTabs";
 
 const UsersTable = lazy(() => import("@/modules/users/UsersTable"));
@@ -60,11 +61,13 @@ export default function TeamUsers() {
               <AccountMfaCard />
             </div>
           )}
-          <UsersTable
-            users={users}
-            isLoading={isLoading || isGroupsLoading}
-            headingTarget={portalTarget}
-          />
+          <LocalPasswordReset users={users}>
+            <UsersTable
+              users={users}
+              isLoading={isLoading || isGroupsLoading}
+              headingTarget={portalTarget}
+            />
+          </LocalPasswordReset>
         </Suspense>
       </RestrictedAccess>
     </PageContainer>

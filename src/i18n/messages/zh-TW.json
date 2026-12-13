@@ -1,4 +1,13 @@
 {
+  "Reset password": "重設密碼",
+  "Temporary password": "臨時密碼",
+  "Temporary password copied": "已複製臨時密碼",
+  "Local user password reset": "本機使用者密碼已重設",
+  "Password reset for {username} {email}": "已重設使用者 {username} {email} 的密碼",
+  "This will end local sign-ins and replace the current password with a one-time temporary password. MFA settings will stay unchanged.": "重設後，原密碼和本機登入工作階段將失效。系統將產生一次性臨時密碼，並保留多因素驗證設定。",
+  "Shown once. Share it securely before {time}. The user must choose a new password and sign in again.": "僅顯示一次。請在 {time} 前透過安全管道交給使用者。使用者須設定新密碼後重新登入。",
+  "Reset could not be confirmed. Check the audit log before retrying.": "無法確認重設結果。請先查看稽核記錄再重試。",
+  "Password reset is unavailable. No reset request was sent.": "目前無法重設密碼，未送出重設要求。",
   " (original non-compliant reason: {reason})": "（原不合規原因：{reason}）",
   " and ": "，並",
   " due to ": "，原因是 ",

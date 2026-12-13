@@ -27,6 +27,8 @@ const config = loadConfig();
 
 type RequestOptions = {
   key?: string;
+  cache?: RequestCache;
+  keepPreviousData?: boolean;
   signal?: AbortSignal;
   origin?: string;
   globalParams?: Params;
@@ -53,6 +55,7 @@ async function apiRequest<T>(
 
   const res = await oidcFetch(`${origin}${newUrl}`, {
     method,
+    cache: options?.cache,
     body: JSON.stringify(data),
     signal: options?.signal,
   });
@@ -160,7 +163,7 @@ export default function useFetchApi<T>(
     cacheKey,
     fetchFn,
     {
-      keepPreviousData: true,
+      keepPreviousData: options?.keepPreviousData ?? true,
       revalidateOnFocus: revalidate,
       revalidateIfStale: revalidate,
       revalidateOnReconnect: revalidate,

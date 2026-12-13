@@ -16,7 +16,7 @@ import {
   type Story,
   text,
 } from "@/storybook/core";
-import { account } from "@/storybook/fixtures";
+import { account, USER, users } from "@/storybook/fixtures";
 
 const meta: Meta = {
   title: "Pages/Core/Team",
@@ -69,6 +69,36 @@ export const UsersFiltersOpen: Story = {
 export const UsersRowActionMenu: Story = {
   play: async () => {
     await openRowMenu(await rowOf("Dana Developer"));
+  },
+};
+
+const passwordApi = {
+  api: {
+    ...embeddedApi.api,
+    "GET /selfhost/capabilities": { local_password_reset: true },
+    "GET /users": users.map((user) =>
+      user.id === USER.developer ? { ...user, idp_id: "local" } : user,
+    ),
+  },
+};
+
+const openPasswordReset = async () => {
+  await openRowMenu(await rowOf("Dana Developer"));
+  await click(screen.findByTestId("reset-local-password"));
+  await dialog();
+};
+
+export const ResetLocalPassword: Story = {
+  parameters: passwordApi,
+  play: openPasswordReset,
+};
+
+export const TemporaryPassword: Story = {
+  parameters: passwordApi,
+  play: async () => {
+    await openPasswordReset();
+    await click(screen.findByTestId("confirm-password-reset"));
+    await text("NS-DEMO-ONLY");
   },
 };
 

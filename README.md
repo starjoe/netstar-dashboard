@@ -18,6 +18,14 @@ NetStar Dashboard is a multilingual console for self-hosted NetBird networks. It
 
 Both layouts use NetStar branding, a **Source and licenses** page and a browser key generator using MIT-licensed components. Available operations depend on the signed-in user's permissions. Official Enterprise capabilities depend on the licensed backend. [Upstream editions](https://docs.netbird.io/selfhosted/enterprise) · [Modification notices](NETSTAR-NOTICE.md)
 
+## Reset a local user's password
+
+This build checks `GET /api/selfhost/capabilities` for the current user and account on **Users** (`/team/users`) and again on confirmation. Only a boolean `local_password_reset: true` enables the action for eligible users. An unmodified Server, a missing flag, an invalid response or an unavailable endpoint leaves the existing user menu intact. The older images in the installation examples predate this change. Using only this Dashboard does not add password reset to a Server.
+
+With a supporting Server and local login enabled, an Owner or Admin with permission to update users can choose **Reset password** for an active ordinary local user in the same account. Confirm the email, then share the temporary password securely. Closing the dialog discards the value. It expires after 30 minutes. The user must enter it on the local login page, choose a new password and sign in again. Existing local login sessions end. MFA, personal access tokens and connected devices are unaffected. External identities keep their provider's recovery flow.
+
+If confirmation fails after submission, check the audit log before retrying. Each reset supersedes any previous temporary password. Complete pending resets before downgrading the Server.
+
 ## Install or upgrade
 
 ### Replace the Dashboard only

@@ -1,4 +1,13 @@
 {
+  "Reset password": "パスワードをリセット",
+  "Temporary password": "仮パスワード",
+  "Temporary password copied": "仮パスワードをコピーしました",
+  "Local user password reset": "ローカルユーザーのパスワードをリセットしました",
+  "Password reset for {username} {email}": "{username} {email} のパスワードをリセットしました",
+  "This will end local sign-ins and replace the current password with a one-time temporary password. MFA settings will stay unchanged.": "ローカルセッションを終了し、現在のパスワードを一度だけ使える仮パスワードに置き換えます。MFA 設定は維持されます。",
+  "Shown once. Share it securely before {time}. The user must choose a new password and sign in again.": "表示は一度限りです。{time} までに安全な方法で共有してください。ユーザーは新しいパスワードを設定して再度ログインする必要があります。",
+  "Reset could not be confirmed. Check the audit log before retrying.": "リセットを確認できませんでした。再試行する前に監査ログを確認してください。",
+  "Password reset is unavailable. No reset request was sent.": "現在パスワードをリセットできません。リセット要求は送信されていません。",
   " (original non-compliant reason: {reason})": " (元の非準拠の理由:{reason})",
   " and ": " とりあえず ",
   " for {duration}": " {duration} のため",

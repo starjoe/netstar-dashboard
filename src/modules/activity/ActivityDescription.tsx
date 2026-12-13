@@ -258,6 +258,12 @@ export default function ActivityDescription({ event }: Props) {
       email: <Value>{event.meta.email}</Value>,
     });
 
+  if (event.activity_code == "user.password.reset")
+    return describe("Password reset for {username} {email}", {
+      username: <Value>{event.meta.username}</Value>,
+      email: <Value>{event.meta.email}</Value>,
+    });
+
   if (event.activity_code == "user.password.change")
     return describe("Password was changed for user {username} {email}", {
       username: <Value>{event.meta.username}</Value>,
