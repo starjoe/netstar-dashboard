@@ -39,6 +39,8 @@ NetStar Dashboard 是由 starjoe 基于 [NetBird Dashboard](https://github.com/n
 
 在 Server 设置 `NB_SELFHOST_PASSWORD_MIN_LENGTH`（8–64，默认 8）和 `NB_SELFHOST_RESET_TTL`（5 分钟至 1 小时）。服务端返回密码策略后，自助改密弹窗会显示最短长度并校验 72 字节上限。审计事件包括 `user.local.profile.update`、`user.local.mfa.reset` 和 `user.local.sessions.revoke`。回滚控制台会隐藏新增入口，已执行的账号变更继续生效。
 
+可选的邮件找回由 [NetStar Server 本地登录页](https://github.com/starjoe/netstar-server/blob/selfhost-traffic/README.zh-CN.md#可选邮件找回)提供，默认关闭。启用后，已核实邮箱的指定成员可通过 **Forgot password?** 和一次性验证码找回密码。审计页支持 `user.local.recovery.sent` 和 `user.local.password.recovered` 的多语言显示。使用官方后端时沿用其登录和找回流程。SMTP 凭据仅配置在 Server。
+
 ## 安装与升级
 
 ### 只替换控制台

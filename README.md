@@ -39,6 +39,8 @@ If confirmation fails after submission, check the audit log before retrying. Eac
 
 The Server controls `NB_SELFHOST_PASSWORD_MIN_LENGTH` (8–64, default 8) and `NB_SELFHOST_RESET_TTL` (5 minutes to 1 hour). When advertised, the password form shows the minimum length and enforces the 72-byte limit. Audit codes include `user.local.profile.update`, `user.local.mfa.reset` and `user.local.sessions.revoke`. Downgrading the Dashboard hides the controls and leaves account changes in place.
 
+Optional email recovery is provided by the [NetStar Server](https://github.com/starjoe/netstar-server#optional-email-recovery) local sign-in page. It is disabled by default. When enabled, approved members can use **Forgot password?** and a single-use code. The audit page translates `user.local.recovery.sent` and `user.local.password.recovered`. Stock servers keep their existing login and recovery flows. SMTP credentials belong only on the Server.
+
 ## Install or upgrade
 
 ### Replace the Dashboard only

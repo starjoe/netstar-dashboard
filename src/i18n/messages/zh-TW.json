@@ -6,6 +6,8 @@
   "Local authenticator reset": "已重設本機驗證器",
   "Local profile updated": "已更新本機使用者資料",
   "Local sessions revoked": "已結束本機登入工作階段",
+  "Local recovery code sent": "已傳送本機帳號復原驗證碼",
+  "Local password recovered": "已透過電子郵件重設本機帳號密碼",
   "Verify the user's identity first. This ends their sessions and requires a new authenticator at next sign-in. Their password stays the same.": "請先核實使用者身分。重設會結束使用者的登入工作階段，下次登入時須重新綁定驗證器。原密碼維持不變。",
   "Changing the email ends local sessions. The user must sign in with the new address.": "修改電子郵件會結束本機登入工作階段。使用者須以新地址登入。",
   "Action unavailable. No request was sent.": "此操作無法使用，未送出變更要求。",

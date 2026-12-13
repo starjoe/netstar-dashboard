@@ -6,6 +6,8 @@
   "Local authenticator reset": "ローカル認証アプリをリセットしました",
   "Local profile updated": "ローカルユーザーの情報を更新しました",
   "Local sessions revoked": "ローカルセッションを終了しました",
+  "Local recovery code sent": "ローカルアカウントの確認コードを送信しました",
+  "Local password recovered": "メールでローカルパスワードを再設定しました",
   "Verify the user's identity first. This ends their sessions and requires a new authenticator at next sign-in. Their password stays the same.": "先に本人確認を行ってください。セッションが終了し、次回ログイン時に認証アプリの再登録が必要です。パスワードは変わりません。",
   "Changing the email ends local sessions. The user must sign in with the new address.": "変更するとローカルセッションが終了します。次回は新しいアドレスでログインしてください。",
   "Action unavailable. No request was sent.": "操作を利用できません。変更リクエストは送信されていません。",

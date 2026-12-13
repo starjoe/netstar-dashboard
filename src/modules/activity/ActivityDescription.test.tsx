@@ -35,6 +35,25 @@ const textOf = (container: HTMLElement) =>
 
 afterEach(cleanup);
 
+describe("Local recovery audit events", () => {
+  it.each([
+    ["user.local.recovery.sent", "Local recovery code sent"],
+    ["user.local.password.recovered", "Local password recovered"],
+  ])("renders only the label and account for %s", (code, label) => {
+    const { container } = render(
+      <ActivityDescription
+        event={{
+          ...baseEvent,
+          activity: label,
+          activity_code: code,
+          meta: { username: "Member", email: "member@example.test", extra: "hidden" },
+        }}
+      />,
+    );
+    expect(textOf(container)).toBe(`${label} Member member@example.test`);
+  });
+});
+
 describe("ActivityDescription resource group events", () => {
   it("names the group and the resource in the right slots when a resource is added to a group", () => {
     const { container } = render(
