@@ -47,7 +47,11 @@ docker run -d --rm --name "$dashboard" --network container:"$server" \
   -e AUTH_REDIRECT_URI=/nb-auth -e AUTH_SILENT_REDIRECT_URI=/nb-silent-auth \
   "$dashboard"
 for attempt in {1..45}; do
-  if docker exec "$dashboard" sh -c 'nginx -t && pidof nginx' >/dev/null 2>&1; then break; fi
+  if docker logs "$dashboard" 2>&1 | grep -F 'Reloaded nginx to apply updated CSP configuration' >/dev/null; then break; fi
+  if [[ $attempt == 45 ]]; then
+    echo "Dashboard did not finish configuring nginx." >&2
+    exit 1
+  fi
   sleep 1
 done
 docker exec -i "$dashboard" sh <<'EOF'
@@ -65,4 +69,4 @@ jq -n '{name:"Admin", email:env.NETBIRD_E2E_OWNER_EMAIL, password:env.NETBIRD_E2
   curl -fsS -H 'Content-Type: application/json' --data-binary @- "$base/api/setup" > /dev/null
 npx playwright test --config=e2e/playwright.config.ts --workers=1 --retries=0 --reporter=line \
   access-control-groups.spec.ts dashboard-language.spec.ts selfhost-community.spec.ts selfhost-traffic-stream.spec.ts \
-  control-center-draft.spec.ts control-center-draft-shortcuts.spec.ts
+  control-center-draft.spec.ts control-center-draft-shortcuts.spec.ts team-local-password.spec.ts
