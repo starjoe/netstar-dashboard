@@ -27,6 +27,38 @@ const auditLoaded = () => text("Dana Developer");
 
 export const Audit: Story = { play: async () => void (await auditLoaded()) };
 
+export const AuditLocalRecovery: Story = {
+  parameters: {
+    api: {
+      "GET /events/audit": [
+        {
+          id: "recovered",
+          timestamp: "2026-12-13T09:35:00Z",
+          activity: "Local password recovered",
+          activity_code: "user.local.password.recovered",
+          initiator_id: "member",
+          initiator_email: "member@example.test",
+          initiator_name: "Dana Developer",
+          target_id: "member",
+          meta: { username: "Dana Developer", email: "member@example.test" },
+        },
+        {
+          id: "sent",
+          timestamp: "2026-12-13T09:30:00Z",
+          activity: "Local recovery code sent",
+          activity_code: "user.local.recovery.sent",
+          initiator_id: "sys",
+          initiator_email: "",
+          initiator_name: "",
+          target_id: "member",
+          meta: { username: "Dana Developer", email: "member@example.test" },
+        },
+      ],
+    },
+  },
+  play: async () => void (await auditLoaded()),
+};
+
 export const AuditEmpty: Story = {
   parameters: { api: { "GET /events/audit": [] } },
 };

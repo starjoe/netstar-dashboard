@@ -258,15 +258,25 @@ export default function ActivityDescription({ event }: Props) {
       email: <Value>{event.meta.email}</Value>,
     });
 
-  if (event.activity_code === "user.local.profile.update" ||
-      event.activity_code === "user.local.mfa.reset" ||
-      event.activity_code === "user.local.sessions.revoke") {
+  if (
+    event.activity_code === "user.local.profile.update" ||
+    event.activity_code === "user.local.mfa.reset" ||
+    event.activity_code === "user.local.sessions.revoke" ||
+    event.activity_code === "user.local.recovery.sent" ||
+    event.activity_code === "user.local.password.recovered"
+  ) {
     const label = {
-      "user.local.profile.update": t("Local profile updated"),
-      "user.local.mfa.reset": t("Local authenticator reset"),
-      "user.local.sessions.revoke": t("Local sessions revoked"),
+      "user.local.profile.update": "Local profile updated",
+      "user.local.mfa.reset": "Local authenticator reset",
+      "user.local.sessions.revoke": "Local sessions revoked",
+      "user.local.recovery.sent": "Local recovery code sent",
+      "user.local.password.recovered": "Local password recovered",
     }[event.activity_code];
-    return <>{label} <Value>{event.meta?.username}</Value> <Value>{event.meta?.email}</Value></>;
+    return (
+      <>
+        {t(label)} <Value>{m.username}</Value> <Value>{m.email}</Value>
+      </>
+    );
   }
 
   if (event.activity_code == "user.password.reset")

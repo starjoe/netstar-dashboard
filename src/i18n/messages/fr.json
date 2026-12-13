@@ -6,6 +6,8 @@
   "Local authenticator reset": "Authentificateur local réinitialisé",
   "Local profile updated": "Profil local mis à jour",
   "Local sessions revoked": "Sessions locales révoquées",
+  "Local recovery code sent": "Code de récupération du compte local envoyé",
+  "Local password recovered": "Mot de passe local réinitialisé par e-mail",
   "Verify the user's identity first. This ends their sessions and requires a new authenticator at next sign-in. Their password stays the same.": "Vérifiez d’abord l’identité de la personne. Ses sessions prendront fin et elle devra reconfigurer son authentificateur à la prochaine connexion. Son mot de passe reste inchangé.",
   "Changing the email ends local sessions. The user must sign in with the new address.": "La modification met fin aux sessions locales. Utilisez la nouvelle adresse pour vous connecter.",
   "Action unavailable. No request was sent.": "Action indisponible. Aucune demande envoyée.",

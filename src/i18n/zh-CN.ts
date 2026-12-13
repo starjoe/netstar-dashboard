@@ -14,6 +14,8 @@ export const simplifiedChinese: Readonly<Record<string, string>> = {
   "Local authenticator reset": "已重置本地用户身份验证器",
   "Local profile updated": "已更新本地用户资料",
   "Local sessions revoked": "已结束本地登录会话",
+  "Local recovery code sent": "已发送本地账号找回验证码",
+  "Local password recovered": "已通过邮件重设本地账号密码",
   "Verify the user's identity first. This ends their sessions and requires a new authenticator at next sign-in. Their password stays the same.": "请先核实用户身份。重置后，用户的登录会话将结束，下次登录时需重新绑定验证器。原密码保持不变。",
   "Changing the email ends local sessions. The user must sign in with the new address.": "修改邮箱会结束本地登录会话。用户需用新邮箱登录。",
   "Action unavailable. No request was sent.": "此操作已不可用，未发送变更请求。",

@@ -6,6 +6,8 @@
   "Local authenticator reset": "로컬 인증 앱을 초기화했습니다",
   "Local profile updated": "로컬 사용자 정보를 수정했습니다",
   "Local sessions revoked": "로컬 세션을 종료했습니다",
+  "Local recovery code sent": "로컬 계정 복구 코드를 전송했습니다",
+  "Local password recovered": "이메일로 로컬 비밀번호를 재설정했습니다",
   "Verify the user's identity first. This ends their sessions and requires a new authenticator at next sign-in. Their password stays the same.": "먼저 사용자의 신원을 확인하세요. 세션이 종료되며 다음 로그인 시 인증 앱을 다시 등록해야 합니다. 비밀번호는 유지됩니다.",
   "Changing the email ends local sessions. The user must sign in with the new address.": "이메일을 변경하면 로컬 세션이 종료됩니다. 새 주소로 로그인해야 합니다.",
   "Action unavailable. No request was sent.": "사용할 수 없는 작업입니다. 변경 요청을 보내지 않았습니다.",
