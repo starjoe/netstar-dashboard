@@ -20,7 +20,7 @@ Both layouts use NetStar branding, a **Source and licenses** page and a browser 
 
 ## Reset a local user's password
 
-This build checks `GET /api/selfhost/capabilities` for the current user and account on **Users** (`/team/users`) and again on confirmation. Only a boolean `local_password_reset: true` enables the action for eligible users. An unmodified Server, a missing flag, an invalid response or an unavailable endpoint leaves the existing user menu intact. The older images in the installation examples predate this change. Using only this Dashboard does not add password reset to a Server.
+This build checks `GET /api/selfhost/capabilities` for the current user and account on **Users** (`/team/users`) and again on confirmation. Only a boolean `local_password_reset: true` enables the action for eligible users. An unmodified Server, a missing flag, an invalid response or an unavailable endpoint leaves the existing user menu intact. Using only this Dashboard does not add password reset to a Server.
 
 With a supporting Server and local login enabled, an Owner or Admin with permission to update users can choose **Reset password** for an active ordinary local user in the same account. Confirm the email, then share the temporary password securely. Closing the dialog discards the value. Use the expiry time shown in the dialog. The default is 30 minutes. The user must enter it on the local login page, choose a new password and sign in again. Existing local login sessions end. MFA, personal access tokens and connected devices are unaffected. External identities keep their provider's recovery flow.
 
@@ -45,10 +45,10 @@ Optional email recovery is provided by the [NetStar Server](https://github.com/s
 
 ### Replace the Dashboard only
 
-Use the original Compose project with a `dashboard` service. Back up your configuration and record the previous image. Reuse `dashboard.env`, hostname, identity provider and Management endpoints. This example uses GitHub CLI and the Linux amd64 release. You can also download the five assets from [v2.101.0](https://github.com/starjoe/netstar-dashboard/releases/tag/v2.101.0) into `dashboard-release/`.
+Use the original Compose project with a `dashboard` service. Back up your configuration and record the previous image. Reuse `dashboard.env`, hostname, identity provider and Management endpoints. This example uses GitHub CLI and the Linux amd64 release. You can also download the five assets from [v2.101.0-netstar.1](https://github.com/starjoe/netstar-dashboard/releases/tag/v2.101.0-netstar.1) into `dashboard-release/`.
 
 ```sh
-gh release download v2.101.0 -R starjoe/netstar-dashboard -D dashboard-release
+gh release download v2.101.0-netstar.1 -R starjoe/netstar-dashboard -D dashboard-release
 (cd dashboard-release && sha256sum -c SHA256SUMS && docker load -i netbird-dashboard-linux-amd64.tar.gz)
 ```
 
@@ -69,7 +69,7 @@ Sign in and check your peers, policies and preferred language. To roll back, con
 
 ### Run the full event edition
 
-For a single organization and one Management instance, use the Server project's `compose.events.split.yaml`. It includes the Dashboard service. The example pairs Server `v0.85.1` with Dashboard `v2.101.0`. Server and Events share a host and must come from the same backend build. [Full installation instructions](https://github.com/starjoe/netstar-server#install-on-a-combined-deployment)
+For a single organization and one Management instance, use the Server project's `compose.events.split.yaml`. It includes the Dashboard service. The example pairs Server `v0.85.1-netstar.1` with Dashboard `v2.101.0-netstar.1`. Server and Events share a host and must come from the same backend build. [Full installation instructions](https://github.com/starjoe/netstar-server#install-on-a-combined-deployment)
 
 Set `NETSTAR_SERVER_REVISION` in `.env` to the 40-character commit at the end of the `Source` line in the backend `BUILD.txt`. Recreate the services and verify both downloads under **Source and licenses**. Back up Management data and the event volume before migration. Resolve pending approvals before rolling back. [Server releases](https://github.com/starjoe/netstar-server/releases)
 
@@ -95,7 +95,9 @@ NETSTAR_SOURCE_ARCHIVE=../dashboard-source.tar.gz npm run build
 docker build -f docker/Dockerfile -t netbird-dashboard:selfhost-events-i18n-zh-cn-v2 .
 ```
 
-An hourly job checks for stable upstream Dashboard releases. Sync PRs merge automatically when unit tests and the static build pass against the current base. Resolve conflicts or test failures and rerun **Sync official releases** with the PR number. After packaging and verification, the build publishes the same version as upstream. `BUILD.txt` records the upstream version, NetStar commit and image digest. Later builds of that version are available in Actions. [Sync runs](https://github.com/starjoe/netstar-dashboard/actions/workflows/selfhost-upstream.yml) · [Image builds](https://github.com/starjoe/netstar-dashboard/actions/workflows/selfhost-build.yml)
+An hourly job checks for stable upstream Dashboard releases. Sync PRs merge automatically when unit tests and the static build pass against the current base. Resolve conflicts or test failures and rerun **Sync official releases** with the PR number. Publication requires the latest official stable release in the build history and verified assets. [Sync runs](https://github.com/starjoe/netstar-dashboard/actions/workflows/selfhost-upstream.yml) · [Image builds](https://github.com/starjoe/netstar-dashboard/actions/workflows/selfhost-build.yml)
+
+GitHub releases and image tags keep the official Dashboard `vX.Y.Z` and append `-netstar.N`. Each new upstream version starts at `1`. A new commit on the same version increments `N`. Repeating a published commit preserves its tag and assets. The running version uses `+netstar.N` as build metadata. `BUILD.txt` records the upstream version, NetStar commit, build and image digest.
 
 ## Copyright, licenses and source
 

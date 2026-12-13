@@ -20,7 +20,7 @@ NetStar Dashboard 是由 starjoe 基于 [NetBird Dashboard](https://github.com/n
 
 ## 重置本地用户密码
 
-进入侧栏 **用户**（`/team/users`）时，控制台按当前账户和登录身份查询 `GET /api/selfhost/capabilities`，确认重置时再次查询。仅当 `local_password_reset` 为布尔值 `true` 且用户符合条件时才开放操作。连接官方原版、缺少字段、响应无效或接口不可用时，保留原有用户菜单。下文安装示例中的历史镜像尚未包含此改动。仅替换控制台无法为后端增加密码重置能力。
+进入侧栏 **用户**（`/team/users`）时，控制台按当前账户和登录身份查询 `GET /api/selfhost/capabilities`，确认重置时再次查询。仅当 `local_password_reset` 为布尔值 `true` 且用户符合条件时才开放操作。连接官方原版、缺少字段、响应无效或接口不可用时，保留原有用户菜单。仅替换控制台无法为后端增加密码重置能力。
 
 在支持此功能并启用本地登录的 Server 上，拥有用户更新权限的所有者或管理员可选择同一账户中普通本地用户的 **重置密码**。核对邮箱后确认，通过安全渠道交付临时密码。关闭弹窗后无法再次查看。临时密码默认有效期为 30 分钟，以弹窗显示的到期时间为准。用户从本地登录页输入临时密码，设置新密码后重新登录。原有本地登录会话失效，MFA、个人访问令牌和已连接的设备保持不变。外部身份仍在原身份提供方找回密码。
 
@@ -45,10 +45,10 @@ NetStar Dashboard 是由 starjoe 基于 [NetBird Dashboard](https://github.com/n
 
 ### 只替换控制台
 
-适用于已有 `dashboard` 服务的 Docker Compose 项目。保留原来的 `dashboard.env`、域名、身份提供方和 Management 地址，备份 Compose 配置并记录原镜像。以下示例在原项目目录执行，使用 Linux amd64 镜像和 GitHub CLI。也可从 [v2.101.0](https://github.com/starjoe/netstar-dashboard/releases/tag/v2.101.0) 下载五个附件到 `dashboard-release/`。
+适用于已有 `dashboard` 服务的 Docker Compose 项目。保留原来的 `dashboard.env`、域名、身份提供方和 Management 地址，备份 Compose 配置并记录原镜像。以下示例在原项目目录执行，使用 Linux amd64 镜像和 GitHub CLI。也可从 [v2.101.0-netstar.1](https://github.com/starjoe/netstar-dashboard/releases/tag/v2.101.0-netstar.1) 下载五个附件到 `dashboard-release/`。
 
 ```sh
-gh release download v2.101.0 -R starjoe/netstar-dashboard -D dashboard-release
+gh release download v2.101.0-netstar.1 -R starjoe/netstar-dashboard -D dashboard-release
 (cd dashboard-release && sha256sum -c SHA256SUMS && docker load -i netbird-dashboard-linux-amd64.tar.gz)
 ```
 
@@ -69,7 +69,7 @@ docker compose -f docker-compose.yml -f compose.netstar-dashboard.yaml up -d --n
 
 ### 部署完整事件版
 
-单组织、单 Management 实例可按[配套部署指南](https://github.com/starjoe/netstar-server/blob/selfhost-traffic/SELFHOST.md)使用 Server 提供的 `compose.events.split.yaml`，该文件已经包含控制台。示例组合为 Server `v0.85.1` 与 Dashboard `v2.101.0`。Server 和 Events 来自同一后端构建并部署在同一台主机。
+单组织、单 Management 实例可按[配套部署指南](https://github.com/starjoe/netstar-server/blob/selfhost-traffic/SELFHOST.md)使用 Server 提供的 `compose.events.split.yaml`，该文件已经包含控制台。示例组合为 Server `v0.85.1-netstar.1` 与 Dashboard `v2.101.0-netstar.1`。Server 和 Events 来自同一后端构建并部署在同一台主机。
 
 将后端 `BUILD.txt` 的 `Source` 行末尾 40 位提交号写入 `.env` 的 `NETSTAR_SERVER_REVISION`，重建容器后在 **源码与许可** 检查两个下载入口。迁移时备份 Management 数据与事件卷，回滚前先处理待审批设备。[Server 发行版](https://github.com/starjoe/netstar-server/releases)
 
@@ -95,7 +95,9 @@ NETSTAR_SOURCE_ARCHIVE=../dashboard-source.tar.gz npm run build
 docker build -f docker/Dockerfile -t netbird-dashboard:selfhost-events-i18n-zh-cn-v2 .
 ```
 
-每小时检查官方 Dashboard 稳定版。升级 PR 的单元测试和静态构建通过，且目标分支仍匹配时自动合并。冲突或测试失败会保留 PR，处理后可在 **Sync official releases** 输入编号重跑。镜像、对应源码和附件校验通过后按官方版本号正式发布。`BUILD.txt` 标识上游版本、NetStar 提交和镜像摘要。后续同号重建可从 Actions 获取。[同步记录](https://github.com/starjoe/netstar-dashboard/actions/workflows/selfhost-upstream.yml) · [镜像构建](https://github.com/starjoe/netstar-dashboard/actions/workflows/selfhost-build.yml)
+每小时检查官方 Dashboard 稳定版。升级 PR 的单元测试和静态构建通过，且目标分支仍匹配时自动合并。冲突或测试失败会保留 PR，处理后可在 **Sync official releases** 输入编号重跑。确认已合入官方最新稳定版并校验附件后正式发布。[同步记录](https://github.com/starjoe/netstar-dashboard/actions/workflows/selfhost-upstream.yml) · [镜像构建](https://github.com/starjoe/netstar-dashboard/actions/workflows/selfhost-build.yml)
+
+GitHub Release 和镜像标签保留官方 Dashboard 的 `vX.Y.Z`，只追加 `-netstar.N`。每个官方版本从 `1` 开始，同一版本下发布新提交时递增，重跑已发布的提交会保留原有标签和附件。程序内部用 `+netstar.N` 标记构建信息。`BUILD.txt` 记录上游版本、NetStar 提交、构建链接和镜像摘要。
 
 ## 版权、许可和源码
 
