@@ -9,7 +9,16 @@ import {
 import { notify } from "@components/Notification";
 import { useApiCall } from "@utils/api";
 import { isNetBirdCloud } from "@utils/netbird";
-import { Ban, KeyRound, MoreVertical, Trash2, UndoIcon, XCircle } from "lucide-react";
+import {
+  Ban,
+  KeyRound,
+  MoreVertical,
+  ShieldCheck,
+  Trash2,
+  UndoIcon,
+  UserPen,
+  XCircle,
+} from "lucide-react";
 import * as React from "react";
 import { useMemo } from "react";
 import { useSWRConfig } from "swr";
@@ -17,7 +26,7 @@ import { useDialog } from "@/contexts/DialogProvider";
 import { usePermissions } from "@/contexts/PermissionsProvider";
 import { useLocale } from "@/i18n/locale";
 import { User } from "@/interfaces/User";
-import { LocalResetContext } from "@/modules/users/LocalPasswordReset";
+import { LocalActionsContext } from "@/modules/users/LocalPasswordReset";
 import { UserResendInviteButton } from "@/modules/users/UserResendInviteButton";
 
 type Props = {
@@ -32,7 +41,10 @@ export default function UserActionCell({
 
   const { confirm } = useDialog();
   const { permission } = usePermissions();
-  const openReset = React.useContext(LocalResetContext)(user);
+  const getAction = React.useContext(LocalActionsContext);
+  const openReset = getAction(user, "local_password_reset");
+  const editProfile = getAction(user, "local_profile_edit");
+  const resetMfa = getAction(user, "local_mfa_reset");
   const userRequest = useApiCall<User>("/users");
   const { mutate } = useSWRConfig();
 
@@ -209,6 +221,20 @@ export default function UserActionCell({
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent className={"w-auto"} align={"end"}>
+          {!serviceUser && editProfile && (
+            <DropdownMenuItem
+              data-testid="edit-local-profile"
+              onClick={(event) => {
+                event.stopPropagation();
+                editProfile();
+              }}
+            >
+              <div className="flex gap-3 items-center">
+                <UserPen size={14} />
+                {t("Edit local profile")}
+              </div>
+            </DropdownMenuItem>
+          )}
           {!serviceUser && openReset && (
             <DropdownMenuItem
               data-testid="reset-local-password"
@@ -220,6 +246,20 @@ export default function UserActionCell({
               <div className="flex gap-3 items-center">
                 <KeyRound size={14} />
                 {t("Reset password")}
+              </div>
+            </DropdownMenuItem>
+          )}
+          {!serviceUser && resetMfa && (
+            <DropdownMenuItem
+              data-testid="reset-local-mfa"
+              onClick={(event) => {
+                event.stopPropagation();
+                resetMfa();
+              }}
+            >
+              <div className="flex gap-3 items-center">
+                <ShieldCheck size={14} />
+                {t("Reset authenticator")}
               </div>
             </DropdownMenuItem>
           )}

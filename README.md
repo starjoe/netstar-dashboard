@@ -22,9 +22,22 @@ Both layouts use NetStar branding, a **Source and licenses** page and a browser 
 
 This build checks `GET /api/selfhost/capabilities` for the current user and account on **Users** (`/team/users`) and again on confirmation. Only a boolean `local_password_reset: true` enables the action for eligible users. An unmodified Server, a missing flag, an invalid response or an unavailable endpoint leaves the existing user menu intact. The older images in the installation examples predate this change. Using only this Dashboard does not add password reset to a Server.
 
-With a supporting Server and local login enabled, an Owner or Admin with permission to update users can choose **Reset password** for an active ordinary local user in the same account. Confirm the email, then share the temporary password securely. Closing the dialog discards the value. It expires after 30 minutes. The user must enter it on the local login page, choose a new password and sign in again. Existing local login sessions end. MFA, personal access tokens and connected devices are unaffected. External identities keep their provider's recovery flow.
+With a supporting Server and local login enabled, an Owner or Admin with permission to update users can choose **Reset password** for an active ordinary local user in the same account. Confirm the email, then share the temporary password securely. Closing the dialog discards the value. Use the expiry time shown in the dialog. The default is 30 minutes. The user must enter it on the local login page, choose a new password and sign in again. Existing local login sessions end. MFA, personal access tokens and connected devices are unaffected. External identities keep their provider's recovery flow.
 
 If confirmation fails after submission, check the audit log before retrying. Each reset supersedes any previous temporary password. Complete pending resets before downgrading the Server.
+
+## Manage local users
+
+**Users** checks each capability separately and checks again before submitting. A Server that supports only password reset keeps that action. Connecting to a Server without these capabilities hides all four extensions. The same user and permission restrictions apply.
+
+| Action | Required capability | What changes |
+| --- | --- | --- |
+| **Edit local profile** | `local_profile_edit` | Edit the name without ending sessions. |
+| **Sign-in email** | `local_email_edit` and profile editing | A local Owner confirms with their own password. The user keeps their password and signs in again with the new address. |
+| **Reset authenticator** | `local_mfa_reset` and local MFA enabled | Check the person's identity first. A local Owner confirms with their own password. This ends sessions and requires a new TOTP enrollment at next login. |
+| **End sessions** | `local_session_revoke` | Select up to 25 local users, review their email addresses and confirm. Check the list of unconfirmed or skipped users before retrying. Passwords, personal tokens and device tunnels remain active. |
+
+The Server controls `NB_SELFHOST_PASSWORD_MIN_LENGTH` (8–64, default 8) and `NB_SELFHOST_RESET_TTL` (5 minutes to 1 hour). When advertised, the password form shows the minimum length and enforces the 72-byte limit. Audit codes include `user.local.profile.update`, `user.local.mfa.reset` and `user.local.sessions.revoke`. Downgrading the Dashboard hides the controls and leaves account changes in place.
 
 ## Install or upgrade
 

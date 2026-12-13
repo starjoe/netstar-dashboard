@@ -15,14 +15,20 @@ import {
 import { useLocale } from "@/i18n/locale";
 import type { User } from "@/interfaces/User";
 import { useAccount } from "@/modules/account/useAccount";
+import { MemberDialog, SessionDialog } from "./LocalMemberDialogs";
 import {
-  canResetLocalPassword,
+  canManageMember,
   isTemporaryPassword,
+  type MemberCapability,
   type TemporaryPassword,
 } from "./localPassword";
 
-type OpenReset = (user: User) => (() => void) | undefined;
-export const LocalResetContext = createContext<OpenReset>(() => undefined);
+type Action = "local_password_reset" | "local_profile_edit" | "local_mfa_reset";
+type OpenAction = (user: User, action: Action) => (() => void) | undefined;
+export const LocalActionsContext = createContext<OpenAction>(() => undefined);
+export const EndSessionsContext = createContext<(() => void) | undefined>(
+  undefined,
+);
 
 export function LocalPasswordReset({
   users,
@@ -31,7 +37,13 @@ export function LocalPasswordReset({
   const account = useAccount();
   const { loggedInUser } = useUserProfile();
   const { permission } = usePermissions();
-  const [selection, setSelection] = useState<{ id: string; scope: string }>();
+  const [selection, setSelection] = useState<{
+    scope: string;
+    user: User;
+    action: Action;
+    editEmail: boolean;
+  }>();
+  const [sessionScope, setSessionScope] = useState<string>();
   const enabled =
     !isNetBirdCloud() &&
     !!account?.id &&
@@ -51,34 +63,84 @@ export function LocalPasswordReset({
   );
   const available = enabled && !error && !isLoading ? data : undefined;
   const target =
-    selection?.scope === scope
-      ? users?.find((user) => user.id === selection.id)
-      : undefined;
-  const eligible = (user: User, capabilities: unknown) =>
-    canResetLocalPassword(loggedInUser, user, enabled, capabilities);
+    selection?.scope === scope && enabled ? selection.user : undefined;
+  const eligible = (user: User, flag: MemberCapability, flags: unknown) =>
+    canManageMember(
+      flag,
+      loggedInUser,
+      user,
+      enabled,
+      flags,
+      account?.settings.local_mfa_enabled === true,
+    );
+  const recheck = async (
+    user: User,
+    flag: MemberCapability,
+    editEmail = false,
+  ) => {
+    const current = await capabilities.get().catch(() => undefined);
+    await mutate(current, { revalidate: false });
+    const member = users?.find((item) => item.id === user.id);
+    return (
+      !!member &&
+      member.email === user.email &&
+      eligible(member, flag, current) &&
+      (!editEmail || eligible(member, "local_email_edit", current))
+    );
+  };
+  const candidates =
+    users?.filter((user) =>
+      eligible(user, "local_session_revoke", available),
+    ) ?? [];
 
   return (
-    <LocalResetContext.Provider
-      value={(user) =>
-        eligible(user, available)
-          ? () => setSelection({ id: user.id, scope })
+    <LocalActionsContext.Provider
+      value={(user, action) =>
+        eligible(user, action, available)
+          ? () =>
+              setSelection({
+                user,
+                scope,
+                action,
+                editEmail: eligible(user, "local_email_edit", available),
+              })
           : undefined
       }
     >
-      {children}
-      {target && enabled && (
+      <EndSessionsContext.Provider
+        value={candidates.length ? () => setSessionScope(scope) : undefined}
+      >
+        {children}
+      </EndSessionsContext.Provider>
+      {target && selection?.action === "local_password_reset" && (
         <ResetDialog
           key={`${scope}:${target.id}`}
           user={target}
           onClose={() => setSelection(undefined)}
-          recheck={async () => {
-            const current = await capabilities.get().catch(() => undefined);
-            await mutate(current, { revalidate: false });
-            return eligible(target, current);
-          }}
+          recheck={() => recheck(target, "local_password_reset")}
         />
       )}
-    </LocalResetContext.Provider>
+      {target && selection && selection.action !== "local_password_reset" && (
+        <MemberDialog
+          key={`${scope}:${target.id}:${selection.action}`}
+          user={target}
+          mfa={selection.action === "local_mfa_reset"}
+          editEmail={selection.editEmail}
+          onClose={() => setSelection(undefined)}
+          recheck={(changingEmail) =>
+            recheck(target, selection.action, changingEmail)
+          }
+        />
+      )}
+      {enabled && sessionScope === scope && (
+        <SessionDialog
+          key={scope}
+          users={candidates}
+          onClose={() => setSessionScope(undefined)}
+          recheck={(user) => recheck(user, "local_session_revoke")}
+        />
+      )}
+    </LocalActionsContext.Provider>
   );
 }
 
@@ -117,7 +179,7 @@ function ResetDialog({
         return;
       }
       if (!mounted.current) return;
-      const { code, body } = await request.post({});
+      const { code, body } = await request.post({ expected_email: user.email });
       if (code === 200 && isTemporaryPassword(body)) {
         setResult(body);
         return;
@@ -159,11 +221,15 @@ function ResetDialog({
             <p role="alert">
               {failure === "unavailable"
                 ? t("Password reset is unavailable. No reset request was sent.")
-                : t("Reset could not be confirmed. Check the audit log before retrying.")}
+                : t(
+                    "Reset could not be confirmed. Check the audit log before retrying.",
+                  )}
             </p>
           ) : (
             <p>
-              {t("This will end local sign-ins and replace the current password with a one-time temporary password. MFA settings will stay unchanged.")}
+              {t(
+                "This will end local sign-ins and replace the current password with a one-time temporary password. MFA settings will stay unchanged.",
+              )}
             </p>
           )}
         </div>
