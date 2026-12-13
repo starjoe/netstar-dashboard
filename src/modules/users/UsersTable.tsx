@@ -38,7 +38,7 @@ import {
 import useFetchApi from "@utils/api";
 import { isNetBirdCloud } from "@utils/netbird";
 import dayjs from "dayjs";
-import { ExternalLinkIcon, Link2, MailPlus } from "lucide-react";
+import { ExternalLinkIcon, Link2, LogOut, MailPlus } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import React, { useMemo, useState } from "react";
 import { useSWRConfig } from "swr";
@@ -52,6 +52,7 @@ import { User, UserInvite } from "@/interfaces/User";
 import { useAccount } from "@/modules/account/useAccount";
 import { useAgentNetworkMode } from "@/modules/agent-network/useAgentNetworkMode";
 import LastTimeRow from "@/modules/common-table-rows/LastTimeRow";
+import { EndSessionsContext } from "@/modules/users/LocalPasswordReset";
 import { PendingApprovalFilter } from "@/modules/users/PendingApprovalFilter";
 import UserActionCell from "@/modules/users/table-cells/UserActionCell";
 import UserGroupCell from "@/modules/users/table-cells/UserGroupCell";
@@ -176,6 +177,7 @@ export default function UsersTable({
   keepStateInLocalStorage = true,
 }: Readonly<Props>) {
   const { t: translate } = useLocale();
+  const endSessions = React.useContext(EndSessionsContext);
 
   useFetchApi("/groups");
   const { groups } = useGroups();
@@ -459,6 +461,12 @@ export default function UsersTable({
                 table.resetGlobalFilter();
               }}
             />
+            {endSessions && !minimal && (
+              <Button variant="secondary" onClick={endSessions} data-testid="end-local-sessions">
+                <LogOut size={14} />
+                {translate("End sessions")}
+              </Button>
+            )}
             {showInvitesToggle && (
               <Button
                 variant={"secondary"}

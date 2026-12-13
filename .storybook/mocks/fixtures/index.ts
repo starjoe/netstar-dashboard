@@ -17,6 +17,9 @@ export const fixtures: Record<string, Handler> = {
   "GET /accounts": [account],
   "GET /accounts/:id": account,
   "GET /selfhost/capabilities": { traffic_events: false, peer_approval: false },
+  "POST /selfhost/users/:id/profile": { success: true },
+  "POST /selfhost/users/:id/reset-mfa": { success: true },
+  "POST /selfhost/users/:id/revoke-sessions": { success: true },
   "POST /selfhost/users/:id/reset-password": {
     temporary_password: "NS-DEMO-ONLY",
     expires_at: "2026-12-13T10:30:00Z",

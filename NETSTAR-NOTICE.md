@@ -6,6 +6,8 @@ the NetBird client and WireGuard identify compatible software and protocols.
 
 2026-12-13 · Added per-account feature detection, administrator confirmation,
 one-time display of temporary passwords and localized reset audit entries.
+Added capability checks for local names, sign-in email, TOTP reset and
+batch sign-out, localized confirmation forms and password policy hints.
 
 2026-12-12 · Changes include localization, peer approval controls, traffic
 and audit event views, NetStar branding, React state and navigation fixes,
@@ -40,6 +42,7 @@ running modified version under §13. Include the scripts used to build it.
 ## 中文说明
 
 2026 年 12 月 13 日新增按账户检测服务端重置能力、管理员确认、临时密码一次性展示和重置审计事件翻译。
+同日增加本地姓名、登录邮箱、验证器重置及批量结束会话的独立能力检查、多语言确认界面和密码策略提示。
 
 NetStar 由 starjoe 基于 NetBird Dashboard 独立维护。2026 年 12 月 12 日的修改涉及
 本地化、设备审批、流量与审计事件、品牌、界面状态与导航修复、镜像和源码交付。Dashboard 适用 AGPLv3。

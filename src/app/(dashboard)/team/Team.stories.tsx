@@ -16,7 +16,7 @@ import {
   type Story,
   text,
 } from "@/storybook/core";
-import { account, USER, users } from "@/storybook/fixtures";
+import { account, currentUser, USER, users } from "@/storybook/fixtures";
 
 const meta: Meta = {
   title: "Pages/Core/Team",
@@ -99,6 +99,53 @@ export const TemporaryPassword: Story = {
     await openPasswordReset();
     await click(screen.findByTestId("confirm-password-reset"));
     await text("NS-DEMO-ONLY");
+  },
+};
+
+const memberAccount = {
+  ...embedded,
+  settings: { ...embedded.settings, local_mfa_enabled: true },
+};
+const memberApi = {
+  api: {
+    ...passwordApi.api,
+    "GET /accounts": [memberAccount],
+    "GET /accounts/:id": memberAccount,
+    "GET /users/current": { ...currentUser, idp_id: "local" },
+    "GET /selfhost/capabilities": {
+      local_password_reset: true,
+      local_profile_edit: true,
+      local_email_edit: true,
+      local_mfa_reset: true,
+      local_session_revoke: true,
+    },
+  },
+};
+
+export const EditLocalProfile: Story = {
+  parameters: memberApi,
+  play: async () => {
+    await openRowMenu(await rowOf("Dana Developer"));
+    await click(screen.findByTestId("edit-local-profile"));
+    await dialog();
+  },
+};
+
+export const ResetAuthenticator: Story = {
+  parameters: memberApi,
+  play: async () => {
+    await openRowMenu(await rowOf("Dana Developer"));
+    await click(screen.findByTestId("reset-local-mfa"));
+    await dialog();
+  },
+};
+
+export const EndLocalSessions: Story = {
+  parameters: memberApi,
+  play: async () => {
+    await usersLoaded();
+    await click(screen.findByTestId("end-local-sessions"));
+    await dialog();
   },
 };
 

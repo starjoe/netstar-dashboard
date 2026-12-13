@@ -16,8 +16,10 @@ import { notify } from "@components/Notification";
 import Separator from "@components/Separator";
 import { useApiCall } from "@utils/api";
 import { KeyRound, LockIcon } from "lucide-react";
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
+import { useSelfhostCapabilities } from "@/hooks/useSelfhostCapabilities";
 import { useLocale } from "@/i18n/locale";
+import { meetsLocalPolicy, passwordMinimum } from "./localPassword";
 
 type Props = {
   children: React.ReactNode;
@@ -51,12 +53,26 @@ export function ChangePasswordModalContent({
   onSuccess,
 }: Readonly<ModalProps>) {
   const { t } = useLocale();
+  const { data, error } = useSelfhostCapabilities(
+    !!userId,
+    `password:${userId}`,
+  );
+  const minimum = error
+    ? undefined
+    : passwordMinimum(data?.local_password_min_length);
+  const policy = minimum
+    ? t(
+        "Use at least {count} characters with an uppercase letter, a number and a symbol. Maximum 72 bytes.",
+        { count: minimum },
+      )
+    : undefined;
 
   const passwordRequest = useApiCall<void>(`/users/${userId}/password`, true);
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const submitting = useRef(false);
 
   const currentPasswordError = useMemo(() => {
     if (currentPassword.length === 0) return undefined;
@@ -65,9 +81,10 @@ export function ChangePasswordModalContent({
 
   const newPasswordError = useMemo(() => {
     if (newPassword.length === 0) return undefined;
+    if (minimum && !meetsLocalPolicy(newPassword, minimum)) return policy;
     if (newPassword.length < 8) return "Password must be at least 8 characters";
     return undefined;
-  }, [newPassword]);
+  }, [newPassword, minimum, policy]);
 
   const confirmPasswordError = useMemo(() => {
     if (confirmPassword.length === 0) return undefined;
@@ -77,15 +94,16 @@ export function ChangePasswordModalContent({
 
   const isDisabled = useMemo(() => {
     if (currentPassword.length === 0) return true;
-    if (newPassword.length < 8) return true;
+    if (newPassword.length < 8 || newPasswordError) return true;
     if (confirmPassword.length === 0) return true;
     if (newPassword !== confirmPassword) return true;
     return false;
-  }, [currentPassword, newPassword, confirmPassword]);
+  }, [currentPassword, newPassword, confirmPassword, newPasswordError]);
 
-  const changePassword = async () => {
-    if (!userId || isDisabled) return;
+  const changePassword = () => {
+    if (!userId || isDisabled || submitting.current) return;
 
+    submitting.current = true;
     setIsLoading(true);
     notify({
       title: t("Change Password"),
@@ -99,6 +117,7 @@ export function ChangePasswordModalContent({
           onSuccess && onSuccess();
         })
         .finally(() => {
+          submitting.current = false;
           setIsLoading(false);
         }),
       loadingMessage: t("Changing password..."),
@@ -107,6 +126,7 @@ export function ChangePasswordModalContent({
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Enter" && !isDisabled && !isLoading) {
+      e.preventDefault();
       changePassword();
     }
   };
@@ -124,7 +144,10 @@ export function ChangePasswordModalContent({
 
       <form
         className={"px-8 py-6 flex flex-col gap-6"}
-        onSubmit={changePassword}
+        onSubmit={(event) => {
+          event.preventDefault();
+          void changePassword();
+        }}
       >
         <div>
           <Label>{t("Current Password")}</Label>
@@ -148,7 +171,8 @@ export function ChangePasswordModalContent({
         <div>
           <Label>{t("New Password")}</Label>
           <HelpText>
-            {t("Enter your new password. Must be at least 8 characters.")}
+            {policy ||
+              t("Enter your new password. Must be at least 8 characters.")}
           </HelpText>
           <Input
             type="password"
