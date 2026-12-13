@@ -1,4 +1,13 @@
 {
+  "Reset password": "Restablecer contraseña",
+  "Temporary password": "Contraseña temporal",
+  "Temporary password copied": "Contraseña temporal copiada",
+  "Local user password reset": "Contraseña de usuario local restablecida",
+  "Password reset for {username} {email}": "Contraseña restablecida para {username} {email}",
+  "This will end local sign-ins and replace the current password with a one-time temporary password. MFA settings will stay unchanged.": "Se cerrarán las sesiones locales y se sustituirá la contraseña actual por una de un solo uso. Se conservará la configuración de MFA.",
+  "Shown once. Share it securely before {time}. The user must choose a new password and sign in again.": "Solo se muestra una vez. Compártela de forma segura antes de {time}. El usuario debe elegir una nueva contraseña y volver a iniciar sesión.",
+  "Reset could not be confirmed. Check the audit log before retrying.": "No se pudo confirmar el cambio. Consulta el registro de auditoría antes de volver a intentarlo.",
+  "Password reset is unavailable. No reset request was sent.": "No se puede restablecer la contraseña en este momento. No se envió ninguna solicitud.",
   " (original non-compliant reason: {reason})": " (por razones no compatibles con el original: {reason})",
   " and ": " y ",
   " due to ": " debido a ",

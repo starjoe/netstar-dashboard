@@ -1,4 +1,13 @@
 {
+  "Reset password": "비밀번호 재설정",
+  "Temporary password": "임시 비밀번호",
+  "Temporary password copied": "임시 비밀번호를 복사했습니다",
+  "Local user password reset": "로컬 사용자 비밀번호 재설정됨",
+  "Password reset for {username} {email}": "{username} {email}의 비밀번호를 재설정했습니다",
+  "This will end local sign-ins and replace the current password with a one-time temporary password. MFA settings will stay unchanged.": "로컬 세션이 종료되고 기존 비밀번호가 일회용 임시 비밀번호로 대체됩니다. MFA 설정은 유지됩니다.",
+  "Shown once. Share it securely before {time}. The user must choose a new password and sign in again.": "한 번만 표시됩니다. {time} 전에 안전하게 전달하세요. 사용자는 새 비밀번호를 설정한 후 다시 로그인해야 합니다.",
+  "Reset could not be confirmed. Check the audit log before retrying.": "재설정 결과를 확인할 수 없습니다. 다시 시도하기 전에 감사 로그를 확인하세요.",
+  "Password reset is unavailable. No reset request was sent.": "현재 비밀번호를 재설정할 수 없습니다. 재설정 요청을 보내지 않았습니다.",
   " (original non-compliant reason: {reason})": " (원래 비 소득 이유 : {reason})",
   " and ": " 으로 ",
   " due to ": " 의논하기 ",

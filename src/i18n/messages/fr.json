@@ -1,4 +1,13 @@
 {
+  "Reset password": "Réinitialiser le mot de passe",
+  "Temporary password": "Mot de passe temporaire",
+  "Temporary password copied": "Mot de passe temporaire copié",
+  "Local user password reset": "Mot de passe du compte local réinitialisé",
+  "Password reset for {username} {email}": "Mot de passe réinitialisé pour {username} {email}",
+  "This will end local sign-ins and replace the current password with a one-time temporary password. MFA settings will stay unchanged.": "Les sessions locales seront fermées et le mot de passe actuel sera remplacé par un mot de passe à usage unique. Les paramètres MFA seront conservés.",
+  "Shown once. Share it securely before {time}. The user must choose a new password and sign in again.": "Affiché une seule fois. Transmettez-le de façon sécurisée avant {time}. La personne doit définir un nouveau mot de passe et se reconnecter.",
+  "Reset could not be confirmed. Check the audit log before retrying.": "Réinitialisation non confirmée. Consultez le journal d’audit avant de réessayer.",
+  "Password reset is unavailable. No reset request was sent.": "La réinitialisation du mot de passe est indisponible. Aucune demande n’a été envoyée.",
   " (original non-compliant reason: {reason})": " (raison initiale non conforme : {reason})",
   " and ": " et ",
   " due to ": " dus à ",

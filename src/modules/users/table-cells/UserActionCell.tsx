@@ -9,7 +9,7 @@ import {
 import { notify } from "@components/Notification";
 import { useApiCall } from "@utils/api";
 import { isNetBirdCloud } from "@utils/netbird";
-import { Ban, MoreVertical, Trash2, UndoIcon, XCircle } from "lucide-react";
+import { Ban, KeyRound, MoreVertical, Trash2, UndoIcon, XCircle } from "lucide-react";
 import * as React from "react";
 import { useMemo } from "react";
 import { useSWRConfig } from "swr";
@@ -17,6 +17,7 @@ import { useDialog } from "@/contexts/DialogProvider";
 import { usePermissions } from "@/contexts/PermissionsProvider";
 import { useLocale } from "@/i18n/locale";
 import { User } from "@/interfaces/User";
+import { LocalResetContext } from "@/modules/users/LocalPasswordReset";
 import { UserResendInviteButton } from "@/modules/users/UserResendInviteButton";
 
 type Props = {
@@ -31,6 +32,7 @@ export default function UserActionCell({
 
   const { confirm } = useDialog();
   const { permission } = usePermissions();
+  const openReset = React.useContext(LocalResetContext)(user);
   const userRequest = useApiCall<User>("/users");
   const { mutate } = useSWRConfig();
 
@@ -207,6 +209,20 @@ export default function UserActionCell({
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent className={"w-auto"} align={"end"}>
+          {!serviceUser && openReset && (
+            <DropdownMenuItem
+              data-testid="reset-local-password"
+              onClick={(event) => {
+                event.stopPropagation();
+                openReset();
+              }}
+            >
+              <div className="flex gap-3 items-center">
+                <KeyRound size={14} />
+                {t("Reset password")}
+              </div>
+            </DropdownMenuItem>
+          )}
           {canShowBlock && (
             <>
               <DropdownMenuItem
