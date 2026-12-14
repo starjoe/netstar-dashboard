@@ -101,6 +101,8 @@ docker build -f docker/Dockerfile -t netbird-dashboard:selfhost-events-i18n-zh-c
 
 GitHub Release 和镜像标签保留官方 Dashboard 的 `vX.Y.Z`，只追加 `-netstar.N`。每个官方版本从 `1` 开始，同一版本下发布新提交时递增，重跑已发布的提交会保留原有标签和附件。程序内部用 `+netstar.N` 标记构建信息。`BUILD.txt` 记录上游版本、NetStar 提交、构建链接和镜像摘要。
 
+每个发行版都提供完整变更和官方版本链接。维护者可[按版本撰写更新说明](.github/release-notes/README.md)。未单独撰写时，发布流程会自动列出自上一版以来的主要变更。
+
 ## 版权、许可和源码
 
 NetBird GmbH 和[原作者](AUTHORS)保留上游版权。starjoe 独立维护 NetStar 并使用独立图标。NetBird 和 WireGuard® 名称用于标识来源和兼容性，商标权归各自权利人。[WireGuard 商标政策](https://www.wireguard.com/trademark-policy/) · [修改日期、原作者与第三方许可](NETSTAR-NOTICE.md)

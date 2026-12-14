@@ -101,6 +101,8 @@ An hourly job checks for stable upstream Dashboard releases. A release can reuse
 
 GitHub releases and image tags keep the official Dashboard `vX.Y.Z` and append `-netstar.N`. Each new upstream version starts at `1`. A new commit on the same version increments `N`. Repeating a published commit preserves its tag and assets. The running version uses `+netstar.N` as build metadata. `BUILD.txt` records the upstream version, NetStar commit, build and image digest.
 
+Each release links to the full changes and the upstream version. Maintainers can [write version-specific notes](.github/release-notes/README.md) or let the workflow summarize the changes since the previous release.
+
 ## Copyright, licenses and source
 
 NetBird GmbH and the [original authors](AUTHORS) retain their copyrights. NetStar is independently maintained by starjoe and uses its own icon. The NetBird and WireGuard® names identify the upstream project and compatible technology. Their respective owners retain their trademark rights. [WireGuard trademark policy](https://www.wireguard.com/trademark-policy/) · [Dated changes and third-party notices](NETSTAR-NOTICE.md)
