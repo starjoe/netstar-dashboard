@@ -51,8 +51,10 @@ export const SetupKeysTableColumns: ColumnDef<SetupKey>[] = [
       return <DataTableHeader column={column}>Name & Key</DataTableHeader>;
     },
     sortingFn: "text",
+    meta: { minWidth: 240 },
     cell: ({ row }) => (
       <SetupKeyNameCell
+        fluid={true}
         name={row.original.name}
         valid={row.original.valid}
         secret={row.original.key}
@@ -131,6 +133,7 @@ export const SetupKeysTableColumns: ColumnDef<SetupKey>[] = [
   {
     accessorKey: "id",
     header: "",
+    meta: { fit: true },
     cell: ({ row }) => {
       return <SetupKeyActionCell setupKey={row.original} />;
     },
