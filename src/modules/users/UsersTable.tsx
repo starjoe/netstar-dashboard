@@ -70,7 +70,8 @@ export const UsersTableColumns: ColumnDef<User>[] = [
     },
     accessorFn: (row) => row.name + " " + row.email,
     sortingFn: "text",
-    cell: ({ row }) => <UserNameCell user={row.original} />,
+    meta: { minWidth: 260 },
+    cell: ({ row }) => <UserNameCell user={row.original} fluid={true} />,
   },
   {
     accessorKey: "is_current",
@@ -145,6 +146,7 @@ export const UsersTableColumns: ColumnDef<User>[] = [
     accessorKey: "id",
     header: "",
     sortingFn: "text",
+    meta: { fit: true },
     cell: ({ row }) => <UserActionCell user={row.original} />,
   },
 ];
@@ -221,7 +223,8 @@ export default function UsersTable({
 
   const usersWithGroupNames = useMemo(() => {
     if (!users) return undefined;
-    return users.map((u) => ({
+    const stable = [...users].sort((a, b) => a.id.localeCompare(b.id));
+    return stable.map((u) => ({
       ...u,
       _group_names: (u.auto_groups ?? [])
         .map((id) => groups?.find((g) => g.id === id)?.name)

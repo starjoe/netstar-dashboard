@@ -28,6 +28,7 @@ export const RouteTableColumns: ColumnDef<Route>[] = [
       return <DataTableHeader column={column}>Name</DataTableHeader>;
     },
     sortingFn: "text",
+    meta: { minWidth: 240 },
     cell: ({ row }) => <RoutePeerCell route={row.original} />,
   },
   {
@@ -61,7 +62,7 @@ export const RouteTableColumns: ColumnDef<Route>[] = [
     enableSorting: false,
     // The grouped route rows are the widest table in the dashboard, so the
     // toggle column waits for a larger viewport than in the other tables.
-    meta: { className: ENABLED_COLUMN_CLASS["2xl"] },
+    meta: { className: ENABLED_COLUMN_CLASS["2xl"], fit: true },
     header: ({ column }) => (
       <DataTableHeader column={column} sorting={false}>
         Active
@@ -108,6 +109,7 @@ export const RouteTableColumns: ColumnDef<Route>[] = [
     id: "actions",
     accessorKey: "id",
     header: "",
+    meta: { fit: true },
     cell: ({ row }) => <RouteActionCell route={row.original} />,
   },
 ];

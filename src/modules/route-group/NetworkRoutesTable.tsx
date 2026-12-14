@@ -52,6 +52,7 @@ export const GroupedRouteTableColumns: ColumnDef<GroupedRoute>[] = [
       return <DataTableHeader column={column}>Name</DataTableHeader>;
     },
     sortingFn: "text",
+    meta: { minWidth: 240 },
     cell: ({ row }) => <GroupedRouteNameCell groupedRoute={row.original} />,
   },
   {
@@ -128,6 +129,7 @@ export const GroupedRouteTableColumns: ColumnDef<GroupedRoute>[] = [
   {
     accessorKey: "id",
     header: "",
+    meta: { fit: true },
     cell: ({ row }) => <GroupedRouteActionCell groupedRoute={row.original} />,
   },
 ];
@@ -279,9 +281,11 @@ export default function NetworkRoutesTable({
         renderExpandedRow={(row) => {
           const data = cloneDeep(row);
           return (
-            <GroupRouteProvider groupedRoute={data}>
-              <RouteTable row={data} />
-            </GroupRouteProvider>
+            <div className={"w-0 min-w-full"}>
+              <GroupRouteProvider groupedRoute={data}>
+                <RouteTable row={data} />
+              </GroupRouteProvider>
+            </div>
           );
         }}
         getStartedCard={

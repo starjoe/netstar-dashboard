@@ -192,11 +192,7 @@ function InviteGroupCell({ invite }: { invite: UserInvite }) {
   }
 
   return (
-    <MultipleGroups
-      groups={foundGroups}
-      label={t("Auto-assigned Groups")}
-      countOnly={true}
-    />
+    <MultipleGroups groups={foundGroups} label={t("Auto-assigned Groups")} />
   );
 }
 
