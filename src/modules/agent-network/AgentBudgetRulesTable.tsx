@@ -59,6 +59,7 @@ function NameCell({ rule }: { rule: AgentBudgetRule }) {
       inactiveDot={"gray"}
       text={rule.name}
       data-testid={rule.name}
+      fluid={true}
     />
   );
 }
@@ -341,6 +342,7 @@ export default function AgentBudgetRulesTable() {
         header: ({ column }) => (
           <DataTableHeader column={column}>Name</DataTableHeader>
         ),
+        meta: { minWidth: 240 },
         cell: ({ row }) => <NameCell rule={row.original} />,
       },
       {
@@ -350,6 +352,7 @@ export default function AgentBudgetRulesTable() {
         header: ({ column }) => (
           <DataTableHeader column={column}>Enabled</DataTableHeader>
         ),
+        meta: { fit: true },
         cell: ({ row }) => <EnabledCell rule={row.original} />,
       },
       {
@@ -403,6 +406,7 @@ export default function AgentBudgetRulesTable() {
         id: "actions",
         accessorKey: "id",
         header: "",
+        meta: { fit: true },
         cell: ({ row }) => (
           <ActionsCell rule={row.original} onEdit={(r) => openEdit(r)} />
         ),
