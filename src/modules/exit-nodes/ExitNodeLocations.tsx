@@ -40,12 +40,13 @@ export default function ExitNodeLocations({
           }
         >
           <div className={"px-4 pt-3"}>
-            {rich("{exits} in the following countries & regions", {
+            {rich("{exits} in the following {br}countries & regions", {
               exits: (
                 <span className={"text-green-500 font-semibold"}>
                   {t("Traffic exits")}
                 </span>
               ),
+              br: <br />,
             })}
           </div>
           <ScrollArea

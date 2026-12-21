@@ -22,7 +22,8 @@ export const exitNodesChinese: Readonly<Record<string, string>> = {
   "Unknown peer": "未知设备",
   Primary: "主节点",
   "Traffic exits": "流量出口",
-  "{exits} in the following countries & regions": "{exits}位于以下国家和地区",
+  "{exits} in the following {br}countries & regions":
+    "{exits}位于以下{br}国家和地区",
 
   "High availability is {state} for this exit node.":
     "此出口节点已{state}高可用性。",
