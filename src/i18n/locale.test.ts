@@ -2,6 +2,10 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { loadLocaleMessages, translate, translateRich } from "./locale";
+import { simplifiedChinese } from "./zh-CN";
+
+const variables = (message: string) =>
+  [...new Set(message.match(/\{\w+\}/g))].sort();
 
 describe("Dashboard translations", () => {
   it("uses the chosen language for a translated message", () => {
@@ -53,11 +57,16 @@ describe("Dashboard translations", () => {
       ).toContain("{name}<Test>");
       expect(translate(locale, "Untranslated")).toBe("Untranslated");
 
-      const variables = (message: string) =>
-        [...new Set(message.match(/\{\w+\}/g))].sort();
       for (const [key, translation] of Object.entries(messages)) {
         expect(variables(translation), key).toEqual(variables(key));
       }
     },
   );
+
+  // A dropped or misspelled placeholder shows the raw "{name}" or loses the value.
+  it("keeps every message variable in the Simplified Chinese catalog", () => {
+    for (const [key, translation] of Object.entries(simplifiedChinese)) {
+      expect(variables(translation), key).toEqual(variables(key));
+    }
+  });
 });

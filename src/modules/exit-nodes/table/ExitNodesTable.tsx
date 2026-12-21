@@ -29,6 +29,7 @@ import { usePathname } from "next/navigation";
 import React, { useMemo } from "react";
 import { useSWRConfig } from "swr";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { useLocale } from "@/i18n/locale";
 import { ExitNode } from "@/interfaces/ExitNode";
 import {
   EXIT_NODES_DOCS_URL,
@@ -161,6 +162,7 @@ type Props = {
 };
 
 export default function ExitNodesTable({ headingTarget }: Readonly<Props>) {
+  const { t } = useLocale();
   const { mutate } = useSWRConfig();
   const path = usePathname();
   const { exitNodes, isLoading } = useExitNodes();
@@ -185,7 +187,7 @@ export default function ExitNodesTable({ headingTarget }: Readonly<Props>) {
     () => [
       {
         id: ENABLED_COLUMN_ID,
-        label: "Status",
+        label: t("Status"),
         renderPicker: (p) => (
           <RadioPicker
             value={p.value as boolean | undefined}
@@ -194,11 +196,13 @@ export default function ExitNodesTable({ headingTarget }: Readonly<Props>) {
             options={statusOptions}
           />
         ),
-        formatChip: (v) =>
-          formatRadioChip(v as boolean | undefined, statusOptions),
+        formatChip: (v) => {
+          const chip = formatRadioChip(v as boolean | undefined, statusOptions);
+          return chip && t(chip);
+        },
       },
     ],
-    [statusOptions],
+    [t, statusOptions],
   );
 
   const hasExitNodes = !!exitNodes && exitNodes.length > 0;
@@ -210,14 +214,14 @@ export default function ExitNodesTable({ headingTarget }: Readonly<Props>) {
         showColumnSettings
         headingTarget={headingTarget}
         isLoading={isLoading}
-        text={"Exit Nodes"}
+        text={t("Exit Nodes")}
         sorting={sorting}
         setSorting={setSorting}
         columns={ExitNodeTableColumns}
         data={data}
         initialPageSize={25}
         showResetFilterButton={false}
-        searchPlaceholder={"Search by name, peer or group..."}
+        searchPlaceholder={t("Search by name, peer or group...")}
         columnVisibility={{ search: false }}
         cellClassName={fadeDisabledRowCells}
         aboveTable={(table) => (
@@ -235,10 +239,10 @@ export default function ExitNodesTable({ headingTarget }: Readonly<Props>) {
                 size={"large"}
               />
             }
-            title={"Create New Exit Node"}
-            description={
-              "It looks like you don't have any exit nodes. Route internet traffic through a peer by adding an exit node."
-            }
+            title={t("Create New Exit Node")}
+            description={t(
+              "It looks like you don't have any exit nodes. Route internet traffic through a peer by adding an exit node.",
+            )}
             button={
               <div className={"gap-x-4 flex items-center justify-center"}>
                 <AddExitNodeButton />
@@ -246,9 +250,9 @@ export default function ExitNodesTable({ headingTarget }: Readonly<Props>) {
             }
             learnMore={
               <>
-                Learn more about
+                {t("Learn more about")}
                 <InlineLink href={EXIT_NODES_DOCS_URL} target={"_blank"}>
-                  Exit Nodes
+                  {t("Exit Nodes")}
                   <ExternalLinkIcon size={12} />
                 </InlineLink>
               </>
@@ -294,6 +298,7 @@ export default function ExitNodesTable({ headingTarget }: Readonly<Props>) {
 }
 
 const AddExitNodeButton = () => {
+  const { t } = useLocale();
   const permission = useExitNodePermissions();
   const { openExitNodeModal } = useExitNodes();
   return (
@@ -304,7 +309,7 @@ const AddExitNodeButton = () => {
       data-testid={"add-exit-node"}
     >
       <PlusCircle size={16} />
-      Add Exit Node
+      {t("Add Exit Node")}
     </Button>
   );
 };

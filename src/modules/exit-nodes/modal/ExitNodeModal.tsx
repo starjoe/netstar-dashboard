@@ -30,6 +30,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useSWRConfig } from "swr";
 import { useDialog } from "@/contexts/DialogProvider";
 import { usePolicies } from "@/contexts/PoliciesProvider";
+import { useLocale } from "@/i18n/locale";
 import { ExitNode, ExitNodeRequest } from "@/interfaces/ExitNode";
 import { Policy } from "@/interfaces/Policy";
 import {
@@ -117,13 +118,14 @@ export function ExitNodeModalContent({
   onDraftSubmit,
   otherExitNodes,
 }: Readonly<ContentProps>) {
+  const { t } = useLocale();
   const isEdit = !!exitNode;
   const isDraft = !!onDraftSubmit;
   const { exitNodes: liveExitNodes, peers, getPolicies } = useExitNodes();
   const exitNodes = otherExitNodes ?? liveExitNodes;
   // In draft the Access Control step doesn't exist: the canvas has it.
   const tabOrder = isDraft
-    ? TAB_ORDER.filter((t) => t !== "access-control")
+    ? TAB_ORDER.filter((tabId) => tabId !== "access-control")
     : TAB_ORDER;
   const { createPoliciesForResource } = usePolicies();
   const { confirm } = useDialog();
@@ -188,10 +190,10 @@ export function ExitNodeModalContent({
   const isLastTab = tabIndex === tabOrder.length - 1;
 
   // While creating, a tab opens once the ones before it are complete.
-  const isTabDisabled = (t: ExitNodeModalTab) => {
+  const isTabDisabled = (tabId: ExitNodeModalTab) => {
     if (isEdit) return false;
-    if (t === "peers") return false;
-    if (t === "general") return !peersValid;
+    if (tabId === "peers") return false;
+    if (tabId === "general") return !peersValid;
     return !allValid;
   };
 
@@ -213,12 +215,13 @@ export function ExitNodeModalContent({
   const confirmMissingPolicies = async () => {
     if (existingPolicies.length + newPolicies.length > 0) return true;
     return confirm({
-      title: "No Access Control Policies Configured",
-      description:
+      title: t("No Access Control Policies Configured"),
+      description: t(
         "Without access control policies, no peer can use this exit node. You can also create policies later. Are you sure you want to continue?",
+      ),
       type: "warning",
-      confirmText: isEdit ? "Save Changes" : "Add Exit Node",
-      cancelText: "Cancel",
+      confirmText: isEdit ? t("Save Changes") : t("Add Exit Node"),
+      cancelText: t("Cancel"),
       maxWidthClass: "max-w-lg",
     });
   };
@@ -262,11 +265,11 @@ export function ExitNodeModalContent({
       notify({
         title: body.name,
         description: isEdit
-          ? "The exit node was successfully updated"
-          : "The exit node was successfully created",
+          ? t("The exit node was successfully updated")
+          : t("The exit node was successfully created"),
         loadingMessage: isEdit
-          ? "Updating exit node..."
-          : "Creating exit node...",
+          ? t("Updating exit node...")
+          : t("Creating exit node..."),
         promise,
       });
       await promise.catch(() => undefined);
@@ -289,11 +292,11 @@ export function ExitNodeModalContent({
     >
       <ModalHeader
         icon={<IconDirectionSign size={20} />}
-        title={isEdit ? "Edit Exit Node" : "Add Exit Node"}
+        title={isEdit ? t("Edit Exit Node") : t("Add Exit Node")}
         description={
           isEdit
             ? exitNode.name
-            : "Route all internet traffic through one or more peers"
+            : t("Route all internet traffic through one or more peers")
         }
         color={"yellow"}
       />
@@ -302,15 +305,15 @@ export function ExitNodeModalContent({
         <TabsList justify={"start"} className={"px-8"}>
           <TabsTrigger value={"peers"}>
             <MonitorSmartphoneIcon size={16} className={tabIcon} />
-            Peers
+            {t("Peers")}
           </TabsTrigger>
           <TabsTrigger value={"general"} disabled={isTabDisabled("general")}>
             <Text size={16} className={tabIcon} />
-            Name & Description
+            {t("Name & Description")}
           </TabsTrigger>
           <TabsTrigger value={"settings"} disabled={isTabDisabled("settings")}>
             <Settings2 size={16} className={tabIcon} />
-            Additional Settings
+            {t("Additional Settings")}
           </TabsTrigger>
           {!isDraft && (
             <TabsTrigger
@@ -318,7 +321,7 @@ export function ExitNodeModalContent({
               disabled={isTabDisabled("access-control")}
             >
               <ShieldCheck size={16} />
-              Access Control
+              {t("Access Control")}
             </TabsTrigger>
           )}
         </TabsList>
@@ -336,29 +339,32 @@ export function ExitNodeModalContent({
         <TabsContent value={"general"} className={"pb-8"}>
           <div className={"px-8 flex-col flex gap-6"}>
             <div>
-              <Label>Name</Label>
+              <Label>{t("Name")}</Label>
               <HelpText>
-                Set an easily identifiable name for your exit node. The NetBird
-                client shows it in the exit node list.
+                {t(
+                  "Set an easily identifiable name for your exit node. The NetBird client shows it in the exit node list.",
+                )}
               </HelpText>
               <Input
                 autoFocus={true}
-                placeholder={"e.g., EU Egress"}
+                placeholder={t("e.g., EU Egress")}
                 value={name}
-                error={nameError}
+                error={nameError && t(nameError)}
                 onChange={(e) => setName(e.target.value)}
                 data-testid={"exit-node-name-input"}
               />
             </div>
             <div>
-              <Label>Description (optional)</Label>
+              <Label>{t("Description (optional)")}</Label>
               <HelpText>
-                Write a short description to add more context to this exit node.
+                {t(
+                  "Write a short description to add more context to this exit node.",
+                )}
               </HelpText>
               <Input
-                placeholder={
-                  "e.g., Internet egress for EU teams through Frankfurt."
-                }
+                placeholder={t(
+                  "e.g., Internet egress for EU teams through Frankfurt.",
+                )}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 data-testid={"exit-node-description-input"}
@@ -376,12 +382,12 @@ export function ExitNodeModalContent({
               label={
                 <>
                   <IconDirectionSign size={15} />
-                  Auto Apply
+                  {t("Auto Apply")}
                 </>
               }
-              helpText={
-                "Automatically apply this exit node to the peers that its access control policies allow. This requires NetBird client v0.55.0 or higher."
-              }
+              helpText={t(
+                "Automatically apply this exit node to the peers that its access control policies allow. This requires NetBird client v0.55.0 or higher.",
+              )}
             />
           </div>
         </TabsContent>
@@ -400,9 +406,9 @@ export function ExitNodeModalContent({
       <ModalFooter className={"items-center"}>
         <div className={"w-full"}>
           <Paragraph className={"text-sm mt-auto"}>
-            Learn more about
+            {t("Learn more about")}
             <InlineLink href={EXIT_NODES_DOCS_URL} target={"_blank"}>
-              Exit Nodes
+              {t("Exit Nodes")}
               <ExternalLinkIcon size={12} />
             </InlineLink>
           </Paragraph>
@@ -411,7 +417,7 @@ export function ExitNodeModalContent({
           {isEdit ? (
             <>
               <ModalClose asChild={true}>
-                <Button variant={"secondary"}>Cancel</Button>
+                <Button variant={"secondary"}>{t("Cancel")}</Button>
               </ModalClose>
               <Button
                 variant={"primary"}
@@ -419,21 +425,21 @@ export function ExitNodeModalContent({
                 disabled={!allValid || isSaving}
                 data-testid={"submit-exit-node"}
               >
-                Save Changes
+                {t("Save Changes")}
               </Button>
             </>
           ) : (
             <>
               {tabIndex === 0 ? (
                 <ModalClose asChild={true}>
-                  <Button variant={"secondary"}>Cancel</Button>
+                  <Button variant={"secondary"}>{t("Cancel")}</Button>
                 </ModalClose>
               ) : (
                 <Button
                   variant={"secondary"}
                   onClick={() => setTab(tabOrder[tabIndex - 1])}
                 >
-                  Back
+                  {t("Back")}
                 </Button>
               )}
               {isLastTab ? (
@@ -444,7 +450,7 @@ export function ExitNodeModalContent({
                   data-testid={"submit-exit-node"}
                 >
                   <PlusCircle size={16} />
-                  Add Exit Node
+                  {t("Add Exit Node")}
                 </Button>
               ) : (
                 <Button
@@ -453,7 +459,7 @@ export function ExitNodeModalContent({
                   disabled={!canContinue}
                   data-testid={"exit-node-continue"}
                 >
-                  Continue
+                  {t("Continue")}
                 </Button>
               )}
             </>
