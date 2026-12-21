@@ -779,6 +779,27 @@ export default function ActivityDescription({ event }: Props) {
       network_name: <Value>{m.network_name}</Value>,
     });
 
+  if (event.activity_code == "exit.node.create")
+    return (
+      <div className={"inline"}>
+        Exit node <Value>{m.name}</Value> created
+      </div>
+    );
+
+  if (event.activity_code == "exit.node.update")
+    return (
+      <div className={"inline"}>
+        Exit node <Value>{m.name}</Value> updated
+      </div>
+    );
+
+  if (event.activity_code == "exit.node.delete")
+    return (
+      <div className={"inline"}>
+        Exit node <Value>{m.name}</Value> deleted
+      </div>
+    );
+
   if (event.activity_code == "network.create")
     return describe("Network with name {name} created", {
       name: <Value>{m.name}</Value>,

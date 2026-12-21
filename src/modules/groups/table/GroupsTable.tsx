@@ -112,6 +112,7 @@ export const GroupsTableColumns: ColumnDef<GroupUsage>[] = [
   },
   {
     accessorKey: "users_count",
+    meta: { label: "Users" },
     header: ({ column }) => {
       return (
         <DataTableHeader
@@ -135,6 +136,7 @@ export const GroupsTableColumns: ColumnDef<GroupUsage>[] = [
   },
   {
     accessorKey: "peers_count",
+    meta: { label: "Peers" },
     header: ({ column }) => {
       return (
         <DataTableHeader
@@ -158,6 +160,7 @@ export const GroupsTableColumns: ColumnDef<GroupUsage>[] = [
   },
   {
     accessorKey: "policies_count",
+    meta: { label: "Policies" },
     header: ({ column }) => {
       return (
         <DataTableHeader
@@ -180,6 +183,7 @@ export const GroupsTableColumns: ColumnDef<GroupUsage>[] = [
   },
   {
     accessorKey: "resources_count",
+    meta: { label: "Network Resources" },
     header: ({ column }) => {
       return (
         <DataTableHeader
@@ -204,6 +208,7 @@ export const GroupsTableColumns: ColumnDef<GroupUsage>[] = [
   },
   {
     accessorKey: "routes_count",
+    meta: { label: "Network Routes" },
     header: ({ column }) => {
       return (
         <DataTableHeader
@@ -226,6 +231,7 @@ export const GroupsTableColumns: ColumnDef<GroupUsage>[] = [
   },
   {
     accessorKey: "nameservers_count",
+    meta: { label: "Nameservers" },
     header: ({ column }) => {
       return (
         <DataTableHeader
@@ -248,6 +254,7 @@ export const GroupsTableColumns: ColumnDef<GroupUsage>[] = [
   },
   {
     accessorKey: "zones_count",
+    meta: { label: "Zones" },
     header: ({ column }) => {
       return (
         <DataTableHeader
@@ -270,6 +277,7 @@ export const GroupsTableColumns: ColumnDef<GroupUsage>[] = [
   },
   {
     accessorKey: "setup_keys_count",
+    meta: { label: "Setup Keys" },
     header: ({ column }) => {
       return (
         <DataTableHeader
@@ -398,6 +406,8 @@ export default function GroupsTable({ headingTarget }: Readonly<Props>) {
         onCanceled={() => setSelectedRows({})}
       />
       <DataTable
+        id="groups"
+        showColumnSettings
         headingTarget={headingTarget}
         rowSelection={selectedRows}
         setRowSelection={setSelectedRows}
