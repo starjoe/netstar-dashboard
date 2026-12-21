@@ -22,6 +22,7 @@ import { useMemo, useState } from "react";
 import RoundedFlag from "@/assets/countries/RoundedFlag";
 import { useCountries } from "@/contexts/CountryProvider";
 import { useDialog } from "@/contexts/DialogProvider";
+import { useLocale } from "@/i18n/locale";
 import { ExitNode, ExitNodePeer } from "@/interfaces/ExitNode";
 import { Peer } from "@/interfaces/Peer";
 import ActiveInactiveRow from "@/modules/common-table-rows/ActiveInactiveRow";
@@ -39,20 +40,25 @@ type Row = ExitNodePeer & {
 
 type CellProps = { row: Row };
 
-const PeerNameCell = ({ row }: CellProps) => (
-  <div className={"flex items-center min-w-[295px] max-w-[295px]"}>
-    <ActiveInactiveRow
-      active={!!row.peer?.connected}
-      inactiveDot={"gray"}
-      text={row.peer?.name ?? row.peer_id}
-      additionalInfo={row.peer && <PeerOperatingSystemIcon os={row.peer.os} />}
-    >
-      <div className={"text-sm text-nb-gray-400 font-light mt-1"}>
-        {row.peer?.ip ?? "Unknown peer"}
-      </div>
-    </ActiveInactiveRow>
-  </div>
-);
+const PeerNameCell = ({ row }: CellProps) => {
+  const { t } = useLocale();
+  return (
+    <div className={"flex items-center min-w-[295px] max-w-[295px]"}>
+      <ActiveInactiveRow
+        active={!!row.peer?.connected}
+        inactiveDot={"gray"}
+        text={row.peer?.name ?? row.peer_id}
+        additionalInfo={
+          row.peer && <PeerOperatingSystemIcon os={row.peer.os} />
+        }
+      >
+        <div className={"text-sm text-nb-gray-400 font-light mt-1"}>
+          {row.peer?.ip ?? t("Unknown peer")}
+        </div>
+      </ActiveInactiveRow>
+    </div>
+  );
+};
 
 const PeerLocationCell = ({ row }: CellProps) => {
   if (!row.peer?.country_code) return null;
@@ -69,6 +75,7 @@ const PeerLocationCell = ({ row }: CellProps) => {
 };
 
 const usePeerChanges = (exitNode: ExitNode) => {
+  const { t } = useLocale();
   const { updateExitNode } = useExitNodes();
   // Built from the node's latest state when the write runs, so a change made
   // meanwhile (another toggle, or one that landed while a dialog was open)
@@ -89,19 +96,25 @@ const usePeerChanges = (exitNode: ExitNode) => {
           peers.map((p) =>
             p.peer_id === row.peer_id ? { ...p, enabled: !row.enabled } : p,
           ),
-        `Peer ${row.peer?.name ?? row.peer_id} was ${
-          row.enabled ? "disabled" : "enabled"
-        } for the exit node`,
+        t(
+          row.enabled
+            ? "Peer {name} was disabled for the exit node"
+            : "Peer {name} was enabled for the exit node",
+          { name: row.peer?.name ?? row.peer_id },
+        ),
       ),
     remove: (row: Row) =>
       update(
         (peers) => peers.filter((p) => p.peer_id !== row.peer_id),
-        `Peer ${row.peer?.name ?? row.peer_id} was removed from the exit node`,
+        t("Peer {name} was removed from the exit node", {
+          name: row.peer?.name ?? row.peer_id,
+        }),
       ),
   };
 };
 
 const PeerActiveCell = ({ row }: CellProps) => {
+  const { t } = useLocale();
   const permission = useExitNodePermissions();
   const { toggle } = usePeerChanges(row.exitNode);
   return (
@@ -111,7 +124,7 @@ const PeerActiveCell = ({ row }: CellProps) => {
         size={"small"}
         onClick={() => toggle(row)}
         disabled={!permission?.update}
-        aria-label={`Use ${row.peer?.name ?? row.peer_id}`}
+        aria-label={t("Use {name}", { name: row.peer?.name ?? row.peer_id })}
       />
     </div>
   );
@@ -119,6 +132,7 @@ const PeerActiveCell = ({ row }: CellProps) => {
 
 const PeerActionCell = ({ row }: CellProps) => {
   const { exitNode } = row;
+  const { t } = useLocale();
   const permission = useExitNodePermissions();
   const { openExitNodeModal } = useExitNodes();
   const { toggle, remove } = usePeerChanges(exitNode);
@@ -130,11 +144,12 @@ const PeerActionCell = ({ row }: CellProps) => {
 
   const confirmRemove = async () => {
     const choice = await confirm({
-      title: `Remove '${name}'?`,
-      description:
+      title: t("Remove '{value}'?", { value: name }),
+      description: t(
         "Are you sure you want to remove this peer from the exit node? Internet traffic will no longer exit through it.",
-      confirmText: "Remove",
-      cancelText: "Cancel",
+      ),
+      confirmText: t("Remove"),
+      cancelText: t("Cancel"),
       type: "danger",
     });
     if (choice) remove(row);
@@ -148,7 +163,7 @@ const PeerActionCell = ({ row }: CellProps) => {
             variant={"secondary"}
             className={"!px-3"}
             disabled={!permission?.update}
-            aria-label={`Actions for peer ${name}`}
+            aria-label={t("Actions for peer {name}", { name })}
           >
             <MoreVertical size={16} className={"shrink-0"} />
           </Button>
@@ -159,7 +174,7 @@ const PeerActionCell = ({ row }: CellProps) => {
           >
             <div className={"flex gap-3 items-center"}>
               <SquarePenIcon size={14} className={"shrink-0"} />
-              Edit
+              {t("Edit")}
             </div>
           </DropdownMenuItem>
           <DropdownMenuItem
@@ -170,7 +185,7 @@ const PeerActionCell = ({ row }: CellProps) => {
           >
             <div className={"flex gap-3 items-center"}>
               <PowerIcon size={14} className={"shrink-0"} />
-              {row.enabled ? "Disable" : "Enable"}
+              {row.enabled ? t("Disable") : t("Enable")}
             </div>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
@@ -181,7 +196,7 @@ const PeerActionCell = ({ row }: CellProps) => {
           >
             <div className={"flex gap-3 items-center"}>
               <Trash2 size={14} className={"shrink-0"} />
-              Remove
+              {t("Remove")}
             </div>
           </DropdownMenuItem>
         </DropdownMenuContent>
@@ -245,6 +260,7 @@ type Props = {
 
 /** The peers of an exit node, shown when its row is expanded. */
 export default function ExitNodePeersTable({ exitNode }: Readonly<Props>) {
+  const { t } = useLocale();
   const { peers } = useExitNodes();
   const { countries } = useCountries();
   const [sorting, setSorting] = useState<SortingState>([
@@ -283,7 +299,7 @@ export default function ExitNodePeersTable({ exitNode }: Readonly<Props>) {
         showSearchAndFilters={false}
         className={"bg-nb-gray-960 py-2"}
         inset={true}
-        text={"Peers"}
+        text={t("Peers")}
         manualPagination={true}
         sorting={sorting}
         setSorting={setSorting}

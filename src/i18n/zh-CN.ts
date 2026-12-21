@@ -1,10 +1,12 @@
 import { adminChinese } from "./zh-CN-admin";
 import { auditChinese } from "./zh-CN-audit";
+import { exitNodesChinese } from "./zh-CN-exit-nodes";
 import { networksChinese } from "./zh-CN-networks";
 
 export const simplifiedChinese: Readonly<Record<string, string>> = {
   ...auditChinese,
   ...networksChinese,
+  ...exitNodesChinese,
   ...adminChinese,
   Language: "界面语言",
   "Edit local profile": "编辑本地用户资料",
