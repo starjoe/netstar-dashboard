@@ -351,6 +351,8 @@ export default function UsersTable({
 
   return (
     <DataTable
+      id={minimal ? "group-users" : "users"}
+      showColumnSettings
       headingTarget={headingTarget}
       isLoading={isLoading}
       keepStateInLocalStorage={keepStateInLocalStorage}

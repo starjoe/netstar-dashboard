@@ -7,9 +7,9 @@ import SkeletonTable, {
   SkeletonTableHeader,
 } from "@components/skeletons/SkeletonTable";
 import { DataTable } from "@components/table/DataTable";
+import { defaultPageSize } from "@components/table/DataTablePagination";
 import DataTableRefreshButton from "@components/table/DataTableRefreshButton";
 import DataTableResetFilterButton from "@components/table/DataTableResetFilterButton";
-import { DataTableRowsPerPage } from "@components/table/DataTableRowsPerPage";
 import { TabsTrigger } from "@components/Tabs";
 import NoResults from "@components/ui/NoResults";
 import type { SortingState } from "@tanstack/react-table";
@@ -49,7 +49,7 @@ export const TrafficEventsPeerTabContent = () => {
   const peerId = peer?.id || "";
 
   const [page, setPage] = useState<number>(1);
-  const [pageSize, setPageSize] = useState<number>(10);
+  const [pageSize, setPageSize] = useState<number>(defaultPageSize);
   const [searchQuery, setSearchQuery] = useState<string>("");
 
   const defaultDirection = peer?.user_id
@@ -341,6 +341,8 @@ const TrafficEventsPeerDetailTable = ({
 
   return (
     <DataTable
+      id="peer-traffic-events"
+      showColumnSettings
       wrapperComponent={Card}
       wrapperProps={{ className: "mt-6 w-full" }}
       headingTarget={headingTarget}
@@ -439,11 +441,6 @@ const TrafficEventsPeerDetailTable = ({
               }}
             />
           )}
-
-          <DataTableRowsPerPage
-            table={table}
-            disabled={!events || events?.length == 0}
-          />
 
           <DataTableRefreshButton
             isDisabled={!events || events?.length == 0}

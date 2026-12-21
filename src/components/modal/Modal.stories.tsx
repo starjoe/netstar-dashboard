@@ -124,6 +124,7 @@ export const Default: StoryObj = {
 
 export const BesideAssistantPanel: StoryObj = {
   render: () => <BesideAssistant />,
+  // Starts closed, so the shared play function would wait for a dialog in vain.
   play: clickOpen(/^Open modal$/, "[role=dialog]"),
 };
 
