@@ -5,6 +5,7 @@ import { cn } from "@utils/helpers";
 import { GripVertical } from "lucide-react";
 import * as React from "react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLocale } from "@/i18n/locale";
 
 export type DraftColumn = { id: string; label: string; visible: boolean };
 
@@ -235,6 +236,9 @@ function ColumnListItem({
   onMove,
   onToggle,
 }: Readonly<ColumnListItemProps>) {
+  const { t } = useLocale();
+  // Labels are the headers' English text, the keys the headers translate.
+  const label = t(column.label);
   return (
     <li
       style={style}
@@ -254,7 +258,7 @@ function ColumnListItem({
     >
       <button
         type={"button"}
-        aria-label={`Move ${column.label}`}
+        aria-label={t("Move {column}", { column: label })}
         data-drag-handle
         className={cn(
           "shrink-0 rounded p-1 text-nb-gray-500 outline-none cursor-[inherit] touch-none",
@@ -282,7 +286,7 @@ function ColumnListItem({
             : "text-nb-gray-400 dark:text-nb-gray-500",
         )}
       >
-        {column.label}
+        {label}
       </span>
       {/* A larger target than the switch: a near miss shouldn't start a drag. */}
       <div
@@ -298,7 +302,7 @@ function ColumnListItem({
           size={"small"}
           checked={column.visible}
           disabled={lastVisible}
-          aria-label={`Show ${column.label}`}
+          aria-label={t("Show {column}", { column: label })}
           onCheckedChange={onToggle}
           className={"shrink-0"}
         />

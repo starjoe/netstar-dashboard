@@ -11,6 +11,7 @@ import { cn } from "@utils/helpers";
 import { RotateCcw } from "lucide-react";
 import * as React from "react";
 import { useRef, useState } from "react";
+import { useLocale } from "@/i18n/locale";
 
 type Props = {
   open: boolean;
@@ -34,6 +35,7 @@ export function DataTableColumnSettingsPopover({
   onChange,
   onReset,
 }: Readonly<Props>) {
+  const { t } = useLocale();
   // While dragging, the pointer can leave the popover,
   // which would otherwise close it and drop the row being dragged.
   const dragging = useRef(false);
@@ -89,7 +91,7 @@ export function DataTableColumnSettingsPopover({
           )}
         >
           <RotateCcw size={14} className={"shrink-0"} />
-          Reset
+          {t("Reset")}
         </button>
       </PopoverContent>
     </Popover>
