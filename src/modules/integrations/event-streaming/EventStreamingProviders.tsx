@@ -313,7 +313,7 @@ function SinkActions({ stream }: Readonly<{ stream: EventStream }>) {
 
   const remove = async () => {
     const choice = await confirm({
-      title: t("Delete '{value}'?", { value: label }),
+      title: t("Delete {name}?", { name: label }),
       description: t(
         "Events stop streaming to this sink. You will need to set it up again to restart.",
       ),

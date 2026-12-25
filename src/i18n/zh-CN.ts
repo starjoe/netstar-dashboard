@@ -109,6 +109,7 @@ export const simplifiedChinese: Readonly<Record<string, string>> = {
   "Deleting {name}...": "正在删除 {name}…",
   "Edit {name}": "编辑「{name}」",
   "Delete {name}": "删除「{name}」",
+  "Delete {name}?": "删除「{name}」？",
   "Stream events to {name}": "向「{name}」推送事件",
   "Events stop streaming to this sink. You will need to set it up again to restart.":
     "事件将不再推送到此目标。如需恢复，需要重新配置。",
