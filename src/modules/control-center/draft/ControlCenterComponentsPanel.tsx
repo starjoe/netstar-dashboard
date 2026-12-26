@@ -217,15 +217,12 @@ const PanelContent = React.memo(
     if (!open && search) setSearch("");
     const [category, setCategory] = useState<PanelCategory>("peers");
     const { enabled: agentNetworkEnabled } = useAgentNetworkMode();
-    const canReadExitNodes = !!useExitNodePermissions()?.read;
     const categories = useMemo(
       () =>
         CATEGORIES.filter(
-          (c) =>
-            (c.id !== "agent-network" || agentNetworkEnabled) &&
-            (c.id !== "exit-nodes" || canReadExitNodes),
+          (c) => c.id !== "agent-network" || agentNetworkEnabled,
         ),
-      [agentNetworkEnabled, canReadExitNodes],
+      [agentNetworkEnabled],
     );
     // Filters compare the trimmed term so a whitespace-only search is a no-op.
     const query = search.trim();

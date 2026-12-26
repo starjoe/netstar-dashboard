@@ -72,7 +72,7 @@ export default function NetworkTrafficPage() {
           />
         </div>
         <LockedFeatureOverlay feature={"TRAFFIC_EVENTS"}>
-          <EventStreamingCard />
+          <EventStreamingCard eventType={"network_traffic"} />
           <PeersProvider>
             <ServerPaginationProvider
               key={linkedSearch}

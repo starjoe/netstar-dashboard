@@ -93,6 +93,57 @@ export const simplifiedChinese: Readonly<Record<string, string>> = {
     "请在管理服务中为此账户配置 HTTPS Webhook 地址。",
   "Stream your activity events to third-party services.":
     "将活动事件推送到第三方服务。",
+  "Stream NetStar audit and traffic events to third-party services.":
+    "将 NetStar 审计和流量事件推送到第三方服务。",
+  "Streaming to {count} destinations.": "正在推送到 {count} 个目标。",
+  "Add sink": "添加推送目标",
+  Sinks: "推送目标",
+  "No sinks yet": "暂无推送目标",
+  "Add a sink to start streaming activity or network traffic events to {name}.":
+    "添加推送目标，开始向 {name} 推送活动或网络流量事件。",
+  "{name} was enabled.": "{name} 已启用。",
+  "{name} was disabled.": "{name} 已停用。",
+  "{name} was deleted.": "{name} 已删除。",
+  "Enabling {name}...": "正在启用 {name}…",
+  "Disabling {name}...": "正在停用 {name}…",
+  "Deleting {name}...": "正在删除 {name}…",
+  "Edit {name}": "编辑「{name}」",
+  "Delete {name}": "删除「{name}」",
+  "Delete {name}?": "删除「{name}」？",
+  "Stream events to {name}": "向「{name}」推送事件",
+  "Events stop streaming to this sink. You will need to set it up again to restart.":
+    "事件将不再推送到此目标。如需恢复，需要重新配置。",
+  "Not configured": "未配置",
+  "Disabled · {total} sink": "已禁用 · {total} 个推送目标",
+  "Disabled · {total} sinks": "已禁用 · {total} 个推送目标",
+  "Enabled · {active} of {total} sink active":
+    "已启用 · {total} 个推送目标中 {active} 个生效",
+  "Enabled · {active} of {total} sinks active":
+    "已启用 · {total} 个推送目标中 {active} 个生效",
+  "Send events to any HTTPS endpoint": "将事件发送到任意 HTTPS 端点",
+  "Send events to Datadog Logs": "将事件发送到 Datadog Logs",
+  "Archive events to an S3 bucket": "将事件归档到 S3 存储桶",
+  "Deliver events to a Firehose stream": "将事件投递到 Firehose 数据流",
+  "{name} Integration": "{name} 集成",
+  "{name} Configuration": "{name} 配置",
+  "{name} integration was updated successfully.": "{name} 集成已更新。",
+  "Updating {name} integration...": "正在更新 {name} 集成…",
+  "Change the name and the events this {name} integration receives.":
+    "修改此 {name} 集成的名称和接收的事件。",
+  "Tells this integration apart from the others.": "用于区分不同的集成。",
+  "Security SIEM": "安全 SIEM",
+  "Events to send": "要发送的事件",
+  "Choose which events this integration receives.": "选择此集成接收的事件。",
+  "Network traffic": "网络流量",
+  "Audit events, such as peers added or policies changed.":
+    "审计事件，例如新增设备或修改策略。",
+  "Connection events from peers with traffic logging enabled.":
+    "已启用流量日志的设备产生的连接事件。",
+  "Show Account Picker on Peer Login": "设备登录时显示账户选择",
+  "Let users pick their account at the identity provider":
+    "允许用户在身份提供方页面选择账户，",
+  "instead of pre-filling it. Required for Microsoft Entra ID.":
+    "而不是预先填入。使用 Microsoft Entra ID 时必须启用。",
   "Traffic events is an experimental feature. Functionality and behavior may evolve, including changes to how data is collected or reported.":
     "流量事件目前为实验功能，采集与上报方式可能调整。",
   "Learn more about": "了解",
